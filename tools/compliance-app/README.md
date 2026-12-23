@@ -4,6 +4,8 @@ A free web app that helps hardware designers find the standards and certificates
 
 **Working now, for Egypt (the main market) and Saudi Arabia:** power adapters and chargers, and any other device through a check sheet of its features, so it needs no product name.
 
+**Verification guide:** each result card lists the tests the product must pass (for example surge, ESD, hi-pot, radio and battery tests), and the result page ends with a full test plan to tick off with your lab.
+
 **Not written yet:** the EU. The app says "No answer yet" for it.
 
 ## Run it
@@ -21,7 +23,9 @@ Then open the address it prints, usually http://localhost:5173.
 | --- | --- |
 | `npm run dev` | Runs the app and refreshes it when you save a file |
 | `npm run check` | Checks the code, the rule files and the test products |
-| `npm run build` | Creates the website in `dist/` |
+| `npm run build` | Creates the website as one file, `dist/index.html` |
+| `npm run app` | Runs the app as a desktop program |
+| `npm run exe` | Creates the Windows program in `release/` |
 
 ## What to edit
 
@@ -31,6 +35,8 @@ Then open the address it prints, usually http://localhost:5173.
 | A rule for Saudi Arabia | `data/rules/sa.json` |
 | A source | `data/sources.json` |
 | A site for finding similar products | `data/lookups.json` |
+| A verification test, or when it applies | `data/tests.json` |
+| Which tests a rule needs | `testGroups` in the rule, for example `["safety", "emc"]` |
 | A question or a check-sheet line | `src/questions.ts` |
 | The expected answers for known products | `tests/products/` |
 
@@ -58,7 +64,7 @@ Confirm these points for Egypt with the authority:
 
 ## Two limits to keep
 
-- **No tables, limits or clause text from IEC standards.** IEC's [webstore terms](https://webstore.iec.ch/en/terms-conditions) restrict using its publications to develop software. Name the standard and explain it in your own words.
+- **No tables, limits or clause text from IEC standards.** IEC's [webstore terms](https://webstore.iec.ch/en/terms-conditions) restrict using its publications to develop software. Name the standard and explain it in your own words. This applies to `data/tests.json` too: name each test and say what it checks, but leave out test levels and pass limits.
 - **Similar products are a cross-check.** They never decide a verdict.
 
 This app is a first guide, not legal advice.

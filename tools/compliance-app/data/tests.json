@@ -1,0 +1,627 @@
+[
+  {
+    "id": "S-INPUT",
+    "group": "safety",
+    "name": "Input current and power",
+    "standard": "IEC 62368-1",
+    "families": [
+      "adapter_charger",
+      "other_device"
+    ],
+    "when": {
+      "all": []
+    },
+    "checks": "Measures the current and power the product draws at its rated voltages, to confirm the values on the rating label."
+  },
+  {
+    "id": "S-HEATING",
+    "group": "safety",
+    "name": "Heating (temperature rise)",
+    "standard": "IEC 62368-1",
+    "families": [
+      "adapter_charger",
+      "other_device"
+    ],
+    "when": {
+      "all": []
+    },
+    "checks": "Runs the product at full load until temperatures settle, and checks that components, insulation and touchable surfaces stay within their allowed temperatures."
+  },
+  {
+    "id": "S-HIPOT",
+    "group": "safety",
+    "name": "Electric strength (hi-pot)",
+    "standard": "IEC 62368-1",
+    "families": [
+      "adapter_charger",
+      "other_device"
+    ],
+    "when": {
+      "field": "powerSource",
+      "is": "mains"
+    },
+    "checks": "Applies a high test voltage across the insulation between mains parts and touchable or low-voltage parts, to prove it does not break down.",
+    "note": "Run it again after the heating, humidity and mechanical tests: the lab checks that the insulation survived them."
+  },
+  {
+    "id": "S-TOUCH",
+    "group": "safety",
+    "name": "Touch current",
+    "standard": "IEC 62368-1, measured as in IEC 60990",
+    "families": [
+      "adapter_charger",
+      "other_device"
+    ],
+    "when": {
+      "field": "powerSource",
+      "is": "mains"
+    },
+    "checks": "Measures the current that could flow through a person who touches the product, in normal use and with a supply fault."
+  },
+  {
+    "id": "S-EARTH",
+    "group": "safety",
+    "name": "Protective earth continuity",
+    "standard": "IEC 62368-1",
+    "families": [
+      "adapter_charger",
+      "other_device"
+    ],
+    "when": {
+      "field": "powerSource",
+      "is": "mains"
+    },
+    "checks": "Passes a high current through the earth path and measures its resistance, to show the earth connection can carry a fault current safely.",
+    "note": "Only for products with a protective earth (Class I)."
+  },
+  {
+    "id": "S-CREEPAGE",
+    "group": "safety",
+    "name": "Clearance, creepage and insulation check",
+    "standard": "IEC 62368-1",
+    "families": [
+      "adapter_charger",
+      "other_device"
+    ],
+    "when": {
+      "field": "powerSource",
+      "is": "mains"
+    },
+    "checks": "Measures the distances through air and along surfaces between mains parts and safe parts on the PCB, transformer and enclosure, and checks the insulation materials.",
+    "note": "Measure your own layout and transformer before you send samples, because a failure here means a new PCB."
+  },
+  {
+    "id": "S-FAULT",
+    "group": "safety",
+    "name": "Abnormal operation and single-fault tests",
+    "standard": "IEC 62368-1",
+    "families": [
+      "adapter_charger",
+      "other_device"
+    ],
+    "when": {
+      "all": []
+    },
+    "checks": "Shorts or opens chosen components one at a time and blocks the ventilation, then checks that there is no fire, no shock hazard and no dangerous temperature."
+  },
+  {
+    "id": "S-OVERLOAD",
+    "group": "safety",
+    "name": "Output short circuit and overload",
+    "standard": "IEC 62368-1",
+    "families": [
+      "adapter_charger"
+    ],
+    "when": {
+      "all": []
+    },
+    "checks": "Shorts and overloads the output, and checks that the adapter limits or shuts down safely without fire or damaged insulation."
+  },
+  {
+    "id": "S-MECH",
+    "group": "safety",
+    "name": "Mechanical strength: force, impact and drop",
+    "standard": "IEC 62368-1",
+    "families": [
+      "adapter_charger",
+      "other_device"
+    ],
+    "when": {
+      "all": []
+    },
+    "checks": "Pushes, strikes and drops the product, then checks that no hazardous part became reachable and that the insulation still holds."
+  },
+  {
+    "id": "S-MATERIAL",
+    "group": "safety",
+    "name": "Flammability of materials",
+    "standard": "IEC 62368-1, with material ratings to IEC 60695 or UL 94",
+    "families": [
+      "adapter_charger",
+      "other_device"
+    ],
+    "when": {
+      "all": []
+    },
+    "checks": "Checks that the enclosure, PCB and other plastic parts have the needed flammability class.",
+    "note": "Keep the supplier's flammability certificate for each plastic part and for the PCB laminate."
+  },
+  {
+    "id": "S-BALL",
+    "group": "safety",
+    "name": "Ball pressure test",
+    "standard": "IEC 62368-1, method in IEC 60695-10-2",
+    "families": [
+      "adapter_charger",
+      "other_device"
+    ],
+    "when": {
+      "field": "powerSource",
+      "is": "mains"
+    },
+    "checks": "Presses a steel ball into heated plastic parts that hold mains parts in place, to check that they do not soften too much."
+  },
+  {
+    "id": "S-MARKING",
+    "group": "safety",
+    "name": "Marking and label durability",
+    "standard": "IEC 62368-1",
+    "families": [
+      "adapter_charger",
+      "other_device"
+    ],
+    "when": {
+      "all": []
+    },
+    "checks": "Checks the rating label, symbols and warnings, and rubs the label with water and a solvent to show it stays readable."
+  },
+  {
+    "id": "S-SWITCHING",
+    "group": "safety",
+    "name": "Parts that switch a mains load",
+    "standard": "IEC 61810-1 for relays, IEC 61058-1 for switches",
+    "families": [
+      "other_device"
+    ],
+    "when": {
+      "field": "switchesMains",
+      "is": "yes"
+    },
+    "checks": "Checks that each relay or switch is certified for the load it switches, and that a welded contact cannot create a hazard."
+  },
+  {
+    "id": "P-PLUG",
+    "group": "plug",
+    "name": "Plug and cord test report",
+    "standard": "IEC 60884-1 for the plug, IEC 60227 or IEC 60245 for the cord",
+    "families": [
+      "adapter_charger",
+      "other_device"
+    ],
+    "when": {
+      "field": "powerSource",
+      "is": "mains"
+    },
+    "checks": "Covers the plug's dimensions, pin strength, heating and cord anchorage.",
+    "note": "The plug or cord supplier normally provides this report. You rarely test it yourself."
+  },
+  {
+    "id": "E-CE",
+    "group": "emc",
+    "name": "Conducted emissions",
+    "standard": "CISPR 32 for IT and multimedia, CISPR 14-1 for household appliances",
+    "families": [
+      "adapter_charger",
+      "other_device"
+    ],
+    "when": {
+      "any": [
+        {
+          "field": "powerSource",
+          "is": "mains"
+        },
+        {
+          "field": "powerSource",
+          "is": "low_voltage"
+        }
+      ]
+    },
+    "checks": "Measures the electrical noise the product sends back along its power cable. For a product powered by an adapter, it is measured at the adapter's mains input."
+  },
+  {
+    "id": "E-RE",
+    "group": "emc",
+    "name": "Radiated emissions",
+    "standard": "CISPR 32 for IT and multimedia, CISPR 14-1 for household appliances",
+    "families": [
+      "adapter_charger",
+      "other_device"
+    ],
+    "when": {
+      "all": []
+    },
+    "checks": "Measures the radio noise the product gives off into the air, in a shielded room or an open test site."
+  },
+  {
+    "id": "E-HARM",
+    "group": "emc",
+    "name": "Harmonic current",
+    "standard": "IEC 61000-3-2",
+    "families": [
+      "adapter_charger",
+      "other_device"
+    ],
+    "when": {
+      "field": "powerSource",
+      "is": "mains"
+    },
+    "checks": "Measures how distorted the current drawn from the mains is.",
+    "note": "Low-power products can be exempt. Ask the lab."
+  },
+  {
+    "id": "E-FLICKER",
+    "group": "emc",
+    "name": "Voltage changes and flicker",
+    "standard": "IEC 61000-3-3",
+    "families": [
+      "adapter_charger",
+      "other_device"
+    ],
+    "when": {
+      "field": "powerSource",
+      "is": "mains"
+    },
+    "checks": "Checks that the product's load changes do not make the mains voltage flicker for other users."
+  },
+  {
+    "id": "E-ESD",
+    "group": "emc",
+    "name": "Electrostatic discharge (ESD)",
+    "standard": "IEC 61000-4-2",
+    "families": [
+      "adapter_charger",
+      "other_device"
+    ],
+    "when": {
+      "all": []
+    },
+    "checks": "Applies static discharges to touchable surfaces and to nearby metal planes, and checks that the product keeps working or recovers by itself."
+  },
+  {
+    "id": "E-RS",
+    "group": "emc",
+    "name": "Radiated RF immunity",
+    "standard": "IEC 61000-4-3",
+    "families": [
+      "adapter_charger",
+      "other_device"
+    ],
+    "when": {
+      "all": []
+    },
+    "checks": "Exposes the product to strong radio fields over a range of frequencies, like those from nearby phones and transmitters."
+  },
+  {
+    "id": "E-EFT",
+    "group": "emc",
+    "name": "Fast transients (burst)",
+    "standard": "IEC 61000-4-4",
+    "families": [
+      "adapter_charger",
+      "other_device"
+    ],
+    "when": {
+      "field": "powerSource",
+      "is": "mains"
+    },
+    "checks": "Injects fast bursts of spikes, like those from switching motors and relays, into the mains cable.",
+    "note": "Long signal and DC cables can be tested too. Ask the lab which ports apply."
+  },
+  {
+    "id": "E-SURGE",
+    "group": "emc",
+    "name": "Surge immunity",
+    "standard": "IEC 61000-4-5",
+    "families": [
+      "adapter_charger",
+      "other_device"
+    ],
+    "when": {
+      "field": "powerSource",
+      "is": "mains"
+    },
+    "checks": "Applies high-energy pulses, like those from lightning and grid switching, to the mains cable, between the lines and to earth.",
+    "note": "Choose the input fuse, varistor and spacing before you freeze the PCB."
+  },
+  {
+    "id": "E-SURGE-NET",
+    "group": "emc",
+    "name": "Surge on network or telephone ports",
+    "standard": "IEC 61000-4-5",
+    "families": [
+      "other_device"
+    ],
+    "when": {
+      "field": "hasNetworkPort",
+      "is": "yes"
+    },
+    "checks": "Applies surge pulses to cables that run long distances or leave the building, such as Ethernet or telephone lines."
+  },
+  {
+    "id": "E-CS",
+    "group": "emc",
+    "name": "Conducted RF immunity",
+    "standard": "IEC 61000-4-6",
+    "families": [
+      "adapter_charger",
+      "other_device"
+    ],
+    "when": {
+      "any": [
+        {
+          "field": "powerSource",
+          "is": "mains"
+        },
+        {
+          "field": "powerSource",
+          "is": "low_voltage"
+        }
+      ]
+    },
+    "checks": "Injects radio-frequency disturbance into the cables, which pick up nearby transmitters like antennas."
+  },
+  {
+    "id": "E-MAG",
+    "group": "emc",
+    "name": "Power-frequency magnetic field",
+    "standard": "IEC 61000-4-8",
+    "families": [
+      "adapter_charger",
+      "other_device"
+    ],
+    "when": {
+      "all": []
+    },
+    "checks": "Places the product in a strong magnetic field at mains frequency.",
+    "note": "Only if it has parts that are sensitive to magnetic fields, such as Hall sensors."
+  },
+  {
+    "id": "E-DIPS",
+    "group": "emc",
+    "name": "Voltage dips and interruptions",
+    "standard": "IEC 61000-4-11",
+    "families": [
+      "adapter_charger",
+      "other_device"
+    ],
+    "when": {
+      "field": "powerSource",
+      "is": "mains"
+    },
+    "checks": "Drops or cuts the mains voltage briefly, and checks that the product recovers safely without damage or lost settings."
+  },
+  {
+    "id": "R-SPECTRUM",
+    "group": "radio",
+    "name": "Radio spectrum tests",
+    "standard": "ETSI EN 300 328 for 2.4 GHz Wi-Fi and Bluetooth, EN 301 893 for 5 GHz Wi-Fi, EN 301 511 or EN 301 908 for cellular",
+    "families": [
+      "adapter_charger",
+      "other_device"
+    ],
+    "when": {
+      "field": "hasRadio",
+      "is": "yes"
+    },
+    "checks": "Measures the radio's transmit power, frequencies, bandwidth and unwanted emissions, and how it shares the band with other users.",
+    "note": "A certified radio module helps, but most authorities still want reports on the finished product."
+  },
+  {
+    "id": "R-EMC",
+    "group": "radio",
+    "name": "Radio EMC",
+    "standard": "ETSI EN 301 489-1, with the part for your radio: -17 for Wi-Fi and Bluetooth, -52 for cellular",
+    "families": [
+      "adapter_charger",
+      "other_device"
+    ],
+    "when": {
+      "field": "hasRadio",
+      "is": "yes"
+    },
+    "checks": "Runs the emission and immunity tests with the radio switched on, and checks that the radio link keeps working."
+  },
+  {
+    "id": "R-EXPOSURE",
+    "group": "radio",
+    "name": "RF exposure",
+    "standard": "EN 62479 or EN 62311; SAR to IEC/IEEE 62209 for devices used against the body",
+    "families": [
+      "adapter_charger",
+      "other_device"
+    ],
+    "when": {
+      "field": "hasRadio",
+      "is": "yes"
+    },
+    "checks": "Shows that the radio field near people is within the exposure limits, by calculation or measurement."
+  },
+  {
+    "id": "R-GNSS",
+    "group": "radio",
+    "name": "Satellite receiver tests",
+    "standard": "ETSI EN 303 413",
+    "families": [
+      "other_device"
+    ],
+    "when": {
+      "field": "hasGps",
+      "is": "yes"
+    },
+    "checks": "Checks that the GPS receiver tolerates strong nearby signals and does not cause interference."
+  },
+  {
+    "id": "B-CELL",
+    "group": "battery",
+    "name": "Battery cell and pack safety",
+    "standard": "IEC 62133-2 for lithium, IEC 62133-1 for nickel",
+    "families": [
+      "other_device"
+    ],
+    "when": {
+      "field": "hasBattery",
+      "is": "yes"
+    },
+    "checks": "Tests the cells and pack for overcharge, external short circuit, crushing, heating and other abuse.",
+    "note": "The cell or pack supplier normally provides this report."
+  },
+  {
+    "id": "B-TRANSPORT",
+    "group": "battery",
+    "name": "Transport tests",
+    "standard": "UN 38.3",
+    "families": [
+      "other_device"
+    ],
+    "when": {
+      "field": "hasBattery",
+      "is": "yes"
+    },
+    "checks": "Altitude, temperature, vibration, shock and short-circuit tests that lithium batteries need before they can be shipped by air, sea or road."
+  },
+  {
+    "id": "B-CHARGING",
+    "group": "battery",
+    "name": "Charging circuit faults in the device",
+    "standard": "IEC 62368-1, battery annex",
+    "families": [
+      "other_device"
+    ],
+    "when": {
+      "field": "hasBattery",
+      "is": "yes"
+    },
+    "checks": "Applies faults to the product's charging circuit, such as a failed charge controller, to show the battery cannot overcharge or overheat."
+  },
+  {
+    "id": "V-IP",
+    "group": "environment",
+    "name": "Water and dust protection (IP code)",
+    "standard": "IEC 60529",
+    "families": [
+      "other_device"
+    ],
+    "when": {
+      "field": "usedOutdoors",
+      "is": "yes"
+    },
+    "checks": "Sprays or immerses the product and exposes it to dust, then checks inside, to prove the IP code you claim."
+  },
+  {
+    "id": "V-CLIMATE",
+    "group": "environment",
+    "name": "Temperature and humidity",
+    "standard": "IEC 60068-2-1 (cold), IEC 60068-2-2 (dry heat), IEC 60068-2-78 (damp heat)",
+    "families": [
+      "other_device"
+    ],
+    "when": {
+      "any": [
+        {
+          "field": "usedOutdoors",
+          "is": "yes"
+        },
+        {
+          "field": "inVehicle",
+          "is": "yes"
+        }
+      ]
+    },
+    "checks": "Runs the product at the cold, heat and humidity it will meet in use, and checks that it still works and stays safe."
+  },
+  {
+    "id": "V-UV",
+    "group": "environment",
+    "name": "Sunlight resistance of outdoor plastics",
+    "standard": "IEC 62368-1, outdoor equipment annex",
+    "families": [
+      "other_device"
+    ],
+    "when": {
+      "field": "usedOutdoors",
+      "is": "yes"
+    },
+    "checks": "Checks that plastic parts exposed to sunlight keep their strength and flammability class."
+  },
+  {
+    "id": "VH-TRANSIENTS",
+    "group": "vehicle",
+    "name": "Supply transients",
+    "standard": "ISO 7637-2",
+    "families": [
+      "other_device"
+    ],
+    "when": {
+      "field": "inVehicle",
+      "is": "yes"
+    },
+    "checks": "Applies the voltage spikes that appear on a vehicle supply when loads switch, and checks the device survives and keeps working."
+  },
+  {
+    "id": "VH-SUPPLY",
+    "group": "vehicle",
+    "name": "Supply voltage: engine start, load dump and reverse battery",
+    "standard": "ISO 16750-2",
+    "families": [
+      "other_device"
+    ],
+    "when": {
+      "field": "inVehicle",
+      "is": "yes"
+    },
+    "checks": "Checks the device through the voltage dip of engine starting, the overvoltage after a battery disconnects, and a reversed battery connection."
+  },
+  {
+    "id": "VH-EMC",
+    "group": "vehicle",
+    "name": "Vehicle EMC",
+    "standard": "CISPR 25 for emissions, ISO 11452 for immunity, ISO 10605 for ESD",
+    "families": [
+      "other_device"
+    ],
+    "when": {
+      "field": "inVehicle",
+      "is": "yes"
+    },
+    "checks": "Measures the noise the device puts into the vehicle and its immunity to the fields inside a vehicle.",
+    "note": "In many markets these reports support the E-mark approval to UN ECE R10."
+  },
+  {
+    "id": "VH-VIBRATION",
+    "group": "vehicle",
+    "name": "Vibration and mechanical shock",
+    "standard": "ISO 16750-3",
+    "families": [
+      "other_device"
+    ],
+    "when": {
+      "field": "inVehicle",
+      "is": "yes"
+    },
+    "checks": "Shakes and shocks the device as a moving vehicle does, then checks solder joints, connectors and mounting."
+  },
+  {
+    "id": "C-BASELINE",
+    "group": "cyber",
+    "name": "Cybersecurity baseline assessment",
+    "standard": "ETSI EN 303 645",
+    "families": [
+      "other_device"
+    ],
+    "when": {
+      "field": "usesInternet",
+      "is": "yes"
+    },
+    "checks": "Reviews passwords, software updates, data protection and open network services against a baseline list. It is a review of the design and documents, not a lab measurement."
+  }
+]

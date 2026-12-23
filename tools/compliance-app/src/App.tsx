@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { lookups, marketFiles, sources } from "./data";
+import { lookups, marketFiles, sources, tests } from "./data";
 import { assess } from "./engine/assess";
 import { labQuestionsFor } from "./engine/labQuestions";
 import { lookupsFor } from "./engine/lookups";
+import { testsFor } from "./engine/testPlan";
 import type { Answers } from "./questions";
 import { QuestionForm } from "./screens/QuestionForm";
 import { ResultPage } from "./screens/ResultPage";
@@ -33,6 +34,7 @@ export function App() {
           assessment={assess(answers, marketFiles, sources, todayIso())}
           labQuestions={labQuestionsFor(answers)}
           lookups={lookupsFor(answers, lookups)}
+          tests={testsFor(answers, tests)}
           onChange={() => goTo(false)}
         />
       ) : (

@@ -104,5 +104,15 @@ footer { color: var(--muted); font-size: .875rem; margin-top: 2.5rem; }
   .sources a::after, .lookups a::after { content: " (" attr(href) ")"; overflow-wrap: anywhere; }
 }
 
+.tests { margin-bottom: .25rem; }
+.plan { list-style: none; padding: 0; }
+.plan li { border-top: 1px solid var(--line); padding: .9rem 0; break-inside: avoid; }
+.plan label { display: flex; gap: .6rem; align-items: baseline; cursor: pointer; }
+.plan input { accent-color: var(--action); flex: none; }
+.plan p { margin: .25rem 0 0 1.6rem; }
+.standard { color: var(--muted); font-size: .925rem; }
+.needed { font-size: .925rem; color: var(--muted); }
+.plan .hint { margin-bottom: 0; }
+
 .settle { border-color: var(--likely); margin-top: 1.5rem; }
 .after-list { margin-top: .75rem; }

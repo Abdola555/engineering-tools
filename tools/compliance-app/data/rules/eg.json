@@ -22,6 +22,9 @@
       "doneBy": "You design to it, a test lab confirms it",
       "nextAction": "Buy ES 2501-1 or IEC 62368-1:2023 before you freeze the insulation distances and the transformer. Ask a lab to quote for that exact edition.",
       "documents": [],
+      "testGroups": [
+        "safety"
+      ],
       "validFrom": null,
       "validTo": null,
       "sourceIds": [
@@ -48,6 +51,9 @@
       "doneBy": "You, with a test lab",
       "nextAction": "Search the EOS database for the equipment that it powers, and look for the status “Obligatory”.",
       "documents": [],
+      "testGroups": [
+        "safety"
+      ],
       "validFrom": null,
       "validTo": null,
       "sourceIds": [
@@ -72,6 +78,10 @@
       "doneBy": "You, with a test lab",
       "nextAction": "Decide which group your device is closest to. Then search the EOS database and look for the status “Obligatory”.",
       "documents": [],
+      "testGroups": [
+        "safety",
+        "battery"
+      ],
       "validFrom": null,
       "validTo": null,
       "sourceIds": [
@@ -102,6 +112,9 @@
       "documents": [
         "Test report for the plug or cord"
       ],
+      "testGroups": [
+        "plug"
+      ],
       "validFrom": null,
       "validTo": null,
       "sourceIds": [
@@ -131,6 +144,11 @@
         "Data sheet and declaration of conformity",
         "Inside, outside and label photos",
         "Arabic manual, for products sold to the public"
+      ],
+      "testGroups": [
+        "radio",
+        "emc",
+        "safety"
       ],
       "validFrom": null,
       "validTo": null,
@@ -170,6 +188,11 @@
         "Data sheet and declaration of conformity",
         "Inside, outside and label photos",
         "Arabic manual, for products sold to the public"
+      ],
+      "testGroups": [
+        "radio",
+        "emc",
+        "safety"
       ],
       "validFrom": null,
       "validTo": null,
@@ -285,6 +308,9 @@
       "doneBy": "Manufacturer, importer or the device's user",
       "nextAction": "Ask the NTRA licensing department who must hold the licence, you or your customer, and whether other authorities must approve.",
       "documents": [],
+      "testGroups": [
+        "radio"
+      ],
       "validFrom": null,
       "validTo": null,
       "sourceIds": [

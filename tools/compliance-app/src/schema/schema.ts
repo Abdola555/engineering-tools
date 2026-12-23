@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { choicesFor, markets, productFamilies } from "../questions";
+import { choicesFor, markets, productFamilies, type ProductFamily } from "../questions";
 
 // PROBLEM: one typing mistake in a rule file could hide a legal requirement.
 // APPROACH: describe exactly what a correct file looks like, and refuse to
@@ -26,6 +26,20 @@ const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
 
 const familySchema = z.enum(productFamilies.map((p) => p.value));
 
+// Groups of verification tests. A rule names the groups whose tests its
+// certificate or report depends on, so a card can list them.
+export const testGroups = [
+  { value: "safety", label: "Electrical safety" },
+  { value: "plug", label: "Mains plug and cord" },
+  { value: "emc", label: "EMC: emissions and immunity" },
+  { value: "radio", label: "Radio" },
+  { value: "battery", label: "Battery" },
+  { value: "environment", label: "Water, dust and climate" },
+  { value: "vehicle", label: "Vehicle" },
+  { value: "cyber", label: "Cybersecurity" },
+] as const;
+const testGroupSchema = z.enum(testGroups.map((g) => g.value));
+
 export const sourceSchema = z.strictObject({
   id: z.string().min(1),
   title: z.string().min(1),
@@ -50,6 +64,8 @@ export const ruleSchema = z.strictObject({
   doneBy: z.string().min(1),
   nextAction: z.string().min(1),
   documents: z.array(z.string()),
+  // Which groups of tests in data/tests.json this rule depends on.
+  testGroups: z.array(testGroupSchema).optional(),
   validFrom: isoDate.nullable(),
   validTo: isoDate.nullable(),
   // A rule without a source is only an opinion, so at least one is needed.
@@ -79,22 +95,39 @@ export const lookupSchema = z.strictObject({
   limit: z.string().min(1), // required, so no site is shown without its weakness
 });
 
+// One verification test. Name the test and explain it in your own words: IEC
+// terms do not allow copying its test levels, limits or clause text.
+export const verificationTestSchema = z.strictObject({
+  id: z.string().min(1),
+  group: testGroupSchema,
+  name: z.string().min(1),
+  standard: z.string().min(1),
+  families: z.array(familySchema).min(1),
+  when: conditionSchema,
+  checks: z.string().min(1),
+  note: z.string().min(1).optional(),
+});
+
 export type Lookup = z.infer<typeof lookupSchema>;
+export type VerificationTest = z.infer<typeof verificationTestSchema>;
+export type TestGroup = z.infer<typeof testGroupSchema>;
 export type Source = z.infer<typeof sourceSchema>;
 export type Rule = z.infer<typeof ruleSchema>;
 export type MarketFile = z.infer<typeof marketFileSchema>;
 
 /** Checks all files together and returns them typed, or throws a clear error. */
-export function checkData(rawSources: unknown, rawMarkets: unknown[], rawLookups: unknown = []) {
+export function checkData(rawSources: unknown, rawMarkets: unknown[], rawLookups: unknown = [], rawTests: unknown = []) {
   const sources = z.array(sourceSchema).parse(rawSources);
   const marketFiles = z.array(marketFileSchema).parse(rawMarkets);
   const lookups = z.array(lookupSchema).parse(rawLookups);
+  const tests = z.array(verificationTestSchema).parse(rawTests);
 
   failOnDuplicates("source id", sources.map((s) => s.id));
   failOnDuplicates("market", marketFiles.map((m) => m.market));
   failOnDuplicates("rule id", marketFiles.flatMap((m) => m.rules.map((r) => r.id)));
 
   failOnDuplicates("lookup id", lookups.map((l) => l.id));
+  failOnDuplicates("test id", tests.map((t) => t.id));
 
   // Zod checks one record at a time, so links between files are checked here.
   const knownSources = new Set(sources.map((s) => s.id));
@@ -104,19 +137,24 @@ export function checkData(rawSources: unknown, rawMarkets: unknown[], rawLookups
         throw new Error(`Rule ${rule.id} uses source ${id}, which is not in data/sources.json`);
       }
     }
-    // A field the user is never asked about would make the rule "unknown" for
-    // ever, so each family must really see every question the rule depends on.
-    for (const family of rule.families) {
-      for (const { field, is } of fieldsIn(rule.when)) {
-        const known = choicesFor(field, family)?.some((c) => c.value === is);
-        // "unknown" is not allowed in a rule: the engine handles it for all rules.
-        if (!known || is === "unknown") {
-          throw new Error(`Rule ${rule.id}: "${field}" is never "${is}" for ${family}. See src/questions.ts`);
-        }
+    checkFields(`Rule ${rule.id}`, rule.families, rule.when);
+  }
+  for (const test of tests) checkFields(`Test ${test.id}`, test.families, test.when);
+  return { sources, marketFiles, lookups, tests };
+}
+
+// A field the user is never asked about would make a condition "unknown" for
+// ever, so each family must really see every question the condition depends on.
+function checkFields(name: string, families: readonly ProductFamily[], when: Condition) {
+  for (const family of families) {
+    for (const { field, is } of fieldsIn(when)) {
+      const known = choicesFor(field, family)?.some((c) => c.value === is);
+      // "unknown" is not allowed in a rule: the engine handles it for all rules.
+      if (!known || is === "unknown") {
+        throw new Error(`${name}: "${field}" is never "${is}" for ${family}. See src/questions.ts`);
       }
     }
   }
-  return { sources, marketFiles, lookups };
 }
 
 /** Lists every field used in a condition, however deeply it is nested. */

@@ -1,6 +1,7 @@
 import type { Assessment, Requirement, Verdict } from "../engine/assess";
+import { testPlan, testsForRule, type ApplicableTest, type PlannedTest } from "../engine/testPlan";
 import { checkSheet, markets, productFamilies, questions, type Answers } from "../questions";
-import type { Lookup } from "../schema/schema";
+import { testGroups, type Lookup } from "../schema/schema";
 
 const verdictLabels: Record<Verdict, string> = {
   required: "Required",
@@ -13,10 +14,12 @@ type Props = {
   assessment: Assessment;
   labQuestions: string[];
   lookups: Lookup[];
+  /** The verification tests that apply to this product. */
+  tests: ApplicableTest[];
   onChange: () => void;
 };
 
-export function ResultPage({ answers, assessment, labQuestions, lookups, onChange }: Props) {
+export function ResultPage({ answers, assessment, labQuestions, lookups, tests, onChange }: Props) {
   return (
     <>
       <h1>{assessment.kind === "specialist" ? "Talk to a specialist first" : "What your product needs"}</h1>
@@ -55,7 +58,7 @@ export function ResultPage({ answers, assessment, labQuestions, lookups, onChang
             <section key={market}>
               <h2>{labelOf(markets, market)}</h2>
               {covered ? (
-                <MarketResult requirements={requirements} />
+                <MarketResult requirements={requirements} tests={tests} />
               ) : (
                 <p className="no-answer">
                   <strong>No answer yet.</strong> The rules for this product and market have not been
@@ -64,6 +67,7 @@ export function ResultPage({ answers, assessment, labQuestions, lookups, onChang
               )}
             </section>
           ))}
+          {tests.length > 0 && <TestPlan plan={testPlan(tests, assessment)} />}
           {labQuestions.length > 0 && (
             <section>
               <h2>Questions to ask the lab or the authority</h2>
@@ -100,19 +104,65 @@ function SimilarProducts({ lookups }: { lookups: Lookup[] }) {
   );
 }
 
-function MarketResult({ requirements }: { requirements: Requirement[] }) {
+/**
+ * The verification guide: every test once, grouped, as a checklist to work
+ * through with the lab. Ticks are not saved; they are for the printed page.
+ */
+function TestPlan({ plan }: { plan: PlannedTest[] }) {
+  return (
+    <section className="test-plan">
+      <h2>Verification test plan</h2>
+      <p>
+        Work through this list with your test lab. It names each test your product will likely face
+        and says what it checks. The test levels and pass limits are in the standards themselves: buy
+        the edition that your lab will test to.
+      </p>
+      {testGroups.map((g) => {
+        const group = plan.filter((p) => p.test.group === g.value);
+        if (group.length === 0) return null;
+        // Rules link to whole groups, so every test in a group has the same requirements.
+        const neededFor = [...new Set(group[0]!.neededFor.map(({ market, rule }) => `${labelOf(markets, market)}: ${rule.title}`))];
+        return (
+          <div key={g.value}>
+            <h3>{g.label}</h3>
+            <p className="needed">
+              {neededFor.length > 0
+                ? <>Needed for: {neededFor.join("; ")}.</>
+                : "No confirmed rule in your markets asks for these yet. Ask the lab which of them to run."}
+            </p>
+            <ul className="plan">
+              {group.map(({ test, certain }) => (
+                <li key={test.id}>
+                  <label>
+                    <input type="checkbox" /> <strong>{test.name}</strong>
+                  </label>
+                  <p className="standard">{test.standard}</p>
+                  <p>{test.checks}</p>
+                  {test.note && <p className="hint">Note: {test.note}</p>}
+                  {!certain && <p className="hint">This depends on a question you were not sure about.</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
+    </section>
+  );
+}
+
+function MarketResult({ requirements, tests }: { requirements: Requirement[]; tests: ApplicableTest[] }) {
   const needed = requirements.filter((r) => r.verdict !== "not_required");
   const notNeeded = requirements.filter((r) => r.verdict === "not_required");
   return (
     <>
-      {needed.map((r) => <Card key={r.rule.id} requirement={r} />)}
+      {needed.map((r) => <Card key={r.rule.id} requirement={r} tests={testsForRule(r.rule, tests)} />)}
       {notNeeded.length > 0 && <h3>Does not apply to your answers</h3>}
-      {notNeeded.map((r) => <Card key={r.rule.id} requirement={r} />)}
+      {notNeeded.map((r) => <Card key={r.rule.id} requirement={r} tests={[]} />)}
     </>
   );
 }
 
-function Card({ requirement }: { requirement: Requirement }) {
+function Card({ requirement, tests }: { requirement: Requirement; tests: ApplicableTest[] }) {
   const { rule, verdict, reason, doubts, sources } = requirement;
   const applies = verdict !== "not_required";
   return (
@@ -133,6 +183,22 @@ function Card({ requirement }: { requirement: Requirement }) {
             <>
               <dt>Prepare</dt>
               <dd><ul>{rule.documents.map((d) => <li key={d}>{d}</li>)}</ul></dd>
+            </>
+          )}
+          {tests.length > 0 && (
+            <>
+              <dt>Tests to pass</dt>
+              <dd>
+                <ul className="tests">
+                  {tests.map(({ test, certain }) => (
+                    <li key={test.id}>
+                      {test.name}
+                      {!certain && <span className="hint"> (if it applies)</span>}
+                    </li>
+                  ))}
+                </ul>
+                <span className="hint">Details in the test plan below.</span>
+              </dd>
             </>
           )}
         </dl>

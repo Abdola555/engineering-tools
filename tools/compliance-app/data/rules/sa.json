@@ -21,6 +21,10 @@
       "doneBy": "Importer, with a SASO-approved body if the product is regulated",
       "nextAction": "Agree on the customs (HS) code with your Saudi importer and look it up on SABER. That code decides which route you follow.",
       "documents": [],
+      "testGroups": [
+        "safety",
+        "battery"
+      ],
       "validFrom": null,
       "validTo": null,
       "sourceIds": [
@@ -45,6 +49,10 @@
       "doneBy": "You, then a test lab if the product is on the list",
       "nextAction": "Read the SASO list. If your device is on it, or a listed product is inside it, ask an IECEE lab for a quotation.",
       "documents": [],
+      "testGroups": [
+        "safety",
+        "battery"
+      ],
       "validFrom": null,
       "validTo": null,
       "sourceIds": [
@@ -70,6 +78,9 @@
       "doneBy": "You or a Gulf notified body",
       "nextAction": "Check whether your device is on the regulation's List 2. If it is, contact a notified body.",
       "documents": [],
+      "testGroups": [
+        "safety"
+      ],
       "validFrom": null,
       "validTo": null,
       "sourceIds": [
@@ -130,6 +141,9 @@
         "Product manual in Arabic",
         "Test reports to SASO IEC 62680-1-2 and 62680-1-3 (USB), if SASO asks for them for your product"
       ],
+      "testGroups": [
+        "safety"
+      ],
       "validFrom": null,
       "validTo": null,
       "sourceIds": [
@@ -157,6 +171,9 @@
       "doneBy": "You design to it, a test lab confirms it",
       "nextAction": "Ask the lab which edition it will use. Buy that edition before you freeze the insulation distances and the transformer.",
       "documents": [],
+      "testGroups": [
+        "safety"
+      ],
       "validFrom": null,
       "validTo": null,
       "sourceIds": [
@@ -185,6 +202,9 @@
       "documents": [
         "SASO 2203 test report for the plug or cord"
       ],
+      "testGroups": [
+        "plug"
+      ],
       "validFrom": null,
       "validTo": null,
       "sourceIds": [
@@ -211,6 +231,9 @@
       "doneBy": "Gulf notified body",
       "nextAction": "Ask the same lab whether it is a GSO notified body, so one test programme can support both certificates.",
       "documents": [],
+      "testGroups": [
+        "safety"
+      ],
       "validFrom": null,
       "validTo": null,
       "sourceIds": [
@@ -236,6 +259,9 @@
       "doneBy": "Importer and a SASO-approved body",
       "nextAction": "Ask your Saudi importer to look up the product's HS code on SABER and tell you which regulation applies.",
       "documents": [],
+      "testGroups": [
+        "safety"
+      ],
       "validFrom": null,
       "validTo": null,
       "sourceIds": [
@@ -288,6 +314,10 @@
       "doneBy": "Importer and a SASO-approved body",
       "nextAction": "Use a radio module that already has test reports, and ask the lab which of them Saudi Arabia accepts.",
       "documents": [],
+      "testGroups": [
+        "radio",
+        "emc"
+      ],
       "validFrom": "2025-02-16",
       "validTo": null,
       "sourceIds": [
@@ -313,6 +343,9 @@
       "doneBy": "Test lab",
       "nextAction": "Ask the lab which EMC standards it will use, and book a pre-compliance test on your first prototype.",
       "documents": [],
+      "testGroups": [
+        "emc"
+      ],
       "validFrom": "2024-05-17",
       "validTo": null,
       "sourceIds": [
