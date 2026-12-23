@@ -85,7 +85,11 @@ export function ResultPage(props: Props) {
           ))}
           {tests.length > 0 && <TestPlan plan={testPlan(tests, assessment)} />}
           {tests.some((t) => t.test.id === "S-CREEPAGE") && (
-            <InsulationCalc connectedToMains={answers.choices.powerSource !== "low_voltage"} onTables={onTables} />
+            <InsulationCalc
+              connectedToMains={answers.choices.powerSource !== "low_voltage"}
+              usedOutdoors={answers.choices.usedOutdoors === "yes"}
+              onTables={onTables}
+            />
           )}
           {labQuestions.length > 0 && (
             <section>

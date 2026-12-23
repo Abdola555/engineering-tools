@@ -15,7 +15,15 @@ A free web app that helps hardware designers find the standards and certificates
 
 **Not written yet:** the EU. The app says "No answer yet" for it.
 
-## Run it
+## Open it without installing anything
+
+- **Online:** https://abdola555.github.io/engineering-tools/tools/compliance-app/app/
+- **Offline:** download [`app/index.html`](app/index.html) (open it, then the "Download raw file" button) and double-click it. It is one file with everything inside, so it works without internet.
+- **Windows program:** download `ComplianceApp-<version>.exe` from the repository's Releases page.
+
+Saved products and design tables stay in the browser or program you used. Use "Save to file" to move them.
+
+## Run it from the source code
 
 You need [Node.js](https://nodejs.org) 22.12 or newer. Open this folder in VS Code, open the terminal, and run:
 
@@ -31,6 +39,7 @@ Then open the address it prints, usually http://localhost:5173.
 | `npm run dev` | Runs the app and refreshes it when you save a file |
 | `npm run check` | Checks the code, the rule files and the test products |
 | `npm run build` | Creates the website as one file, `dist/index.html` |
+| `npm run html` | Updates `app/index.html`, the one-file version that is published |
 | `npm run app` | Runs the app as a desktop program |
 | `npm run exe` | Creates the Windows program in `release/` |
 

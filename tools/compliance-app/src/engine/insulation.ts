@@ -129,3 +129,60 @@ export function insulation(input: InsulationInput, tables: DesignTables): Insula
   }
   return { clearance, creepage, warnings };
 }
+
+// PROBLEM: overvoltage category, pollution degree and insulation type are not
+// free choices. The standard sets them from how and where the product is used.
+// APPROACH: ask about the product in plain words, derive the three settings
+// with the rule behind each, and never let the user pick a value directly.
+
+export type UseContext = {
+  /** How the product connects to the mains. */
+  connection: "plug" | "fixed";
+  /** Where it is used. */
+  environment: "indoor" | "harsh";
+  /** The barrier is sealed by potting, encapsulation or a qualified coating. */
+  sealed: boolean;
+  /** Class I has a protective earth; Class II does not. */
+  productClass: "I" | "II";
+  /** Which insulation barrier is being checked. */
+  barrier: "mains_to_touchable" | "mains_to_earth" | "line_to_neutral";
+};
+
+export type StandardSettings = {
+  overvoltageCategory: InsulationInput["overvoltageCategory"];
+  pollutionDegree: InsulationInput["pollutionDegree"];
+  insulation: InsulationInput["insulation"] | "functional";
+  reasons: { overvoltageCategory: string; pollutionDegree: string; insulation: string };
+};
+
+export function standardSettings(c: UseContext): StandardSettings {
+  const overvoltageCategory = c.connection === "plug" ? "II" : "III";
+  const pollutionDegree = c.sealed ? "1" : c.environment === "indoor" ? "2" : "3";
+  const insulation =
+    c.barrier === "line_to_neutral" ? "functional"
+    : c.barrier === "mains_to_earth" ? "basic"
+    : c.productClass === "II" ? "reinforced" : "basic";
+  return {
+    overvoltageCategory,
+    pollutionDegree,
+    insulation,
+    reasons: {
+      overvoltageCategory: c.connection === "plug"
+        ? "Equipment that plugs into a socket outlet."
+        : "Equipment wired into the building's fixed installation.",
+      pollutionDegree: c.sealed
+        ? "The barrier is sealed by potting, encapsulation or a qualified coating. The lab will ask for proof, such as coating qualification tests."
+        : c.environment === "indoor"
+          ? "Normal indoor use in a home or office, with only non-conductive pollution and occasional condensation."
+          : "Industrial or outdoor use, where conductive pollution or condensation is expected.",
+      insulation:
+        c.barrier === "line_to_neutral"
+          ? "Between line and neutral before the fuse. There is no fixed distance; the lab shorts it in the fault tests instead."
+          : c.barrier === "mains_to_earth"
+            ? "Between mains parts and earthed metal."
+            : c.productClass === "II"
+              ? "Reinforced or double insulation: a Class II product has no protective earth, so this insulation alone protects the user."
+              : "In a Class I product the protective earth is the second layer of protection.",
+    },
+  };
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { insulation, type DesignTables, type InsulationInput } from "../src/engine/insulation";
+import { insulation, standardSettings, type DesignTables, type InsulationInput } from "../src/engine/insulation";
 import { searchWords, similarSearches } from "../src/engine/similarSearch";
 import { productTypes, typeOf } from "../src/productTypes";
 import { choicesFor, type Answers } from "../src/questions";
@@ -80,5 +80,23 @@ describe("similar product searches", () => {
   });
   it("skips the FCC search without a radio", () => {
     expect(similarSearches(answers({ choices: { hasRadio: "no" } })).map((s) => s.name)).not.toContain("FCC ID search");
+  });
+});
+
+describe("settings set by the standard", () => {
+  const base = { connection: "plug", environment: "indoor", sealed: false, productClass: "II", barrier: "mains_to_touchable" } as const;
+  it("plug-in indoor Class II charger: category II, degree 2, reinforced", () => {
+    const s = standardSettings(base);
+    expect([s.overvoltageCategory, s.pollutionDegree, s.insulation]).toEqual(["II", "2", "reinforced"]);
+  });
+  it("wired into the building: category III", () => expect(standardSettings({ ...base, connection: "fixed" }).overvoltageCategory).toBe("III"));
+  it("industrial or outdoor: degree 3, sealed: degree 1", () => {
+    expect(standardSettings({ ...base, environment: "harsh" }).pollutionDegree).toBe("3");
+    expect(standardSettings({ ...base, environment: "harsh", sealed: true }).pollutionDegree).toBe("1");
+  });
+  it("Class I and earthed metal: basic; line to neutral: functional", () => {
+    expect(standardSettings({ ...base, productClass: "I" }).insulation).toBe("basic");
+    expect(standardSettings({ ...base, barrier: "mains_to_earth" }).insulation).toBe("basic");
+    expect(standardSettings({ ...base, barrier: "line_to_neutral" }).insulation).toBe("functional");
   });
 });

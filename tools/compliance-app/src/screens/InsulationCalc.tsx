@@ -2,39 +2,58 @@ import { useState } from "react";
 import {
   insulation,
   materialGroups,
-  overvoltageCategories,
-  pollutionDegrees,
+  standardSettings,
   type Distance,
   type InsulationInput,
+  type UseContext,
 } from "../engine/insulation";
 import { loadTables } from "../storage";
 
-// Usual starting points for a product used indoors on the mains. The user
-// changes them for the real design.
-const start: InsulationInput = {
+// The design values the user measures or chooses. The three values that the
+// standard sets come from the UseContext instead.
+type DesignValues = Pick<InsulationInput, "connectedToMains" | "mainsVoltage" | "materialGroup" | "peakWorkingVoltage" | "rmsWorkingVoltage" | "altitude">;
+
+// Usual starting points for a product on the mains. The user changes them for
+// the real design. Group III is the safe assumption when the CTI is unknown.
+const start: DesignValues = {
   connectedToMains: true,
   mainsVoltage: 230,
-  overvoltageCategory: "II",
-  pollutionDegree: "2",
   materialGroup: "III",
-  insulation: "reinforced",
   peakWorkingVoltage: 420,
   rmsWorkingVoltage: 250,
   altitude: 2000,
 };
 
-export function InsulationCalc({ connectedToMains, onTables }: { connectedToMains: boolean; onTables: () => void }) {
-  const [input, setInput] = useState<InsulationInput>({ ...start, connectedToMains });
+type CalcProps = { connectedToMains: boolean; usedOutdoors: boolean; onTables: () => void };
+
+export function InsulationCalc({ connectedToMains, usedOutdoors, onTables }: CalcProps) {
+  const [values, setValues] = useState<DesignValues>({ ...start, connectedToMains });
+  const [context, setContext] = useState<UseContext>({
+    connection: "plug",
+    environment: usedOutdoors ? "harsh" : "indoor",
+    sealed: false,
+    productClass: "II",
+    barrier: "mains_to_touchable",
+  });
+  const settings = standardSettings(context);
+  const input: InsulationInput = {
+    ...values,
+    overvoltageCategory: settings.overvoltageCategory,
+    pollutionDegree: settings.pollutionDegree,
+    // Functional insulation has no fixed distance, so nothing is calculated for it.
+    insulation: settings.insulation === "functional" ? "basic" : settings.insulation,
+  };
   const tables = loadTables();
   const empty = tables.clearance.length === 0 && tables.creepage.length === 0;
   const result = insulation(input, tables);
-  const set = <K extends keyof InsulationInput>(key: K, value: InsulationInput[K]) => setInput((i) => ({ ...i, [key]: value }));
+  const set = <K extends keyof DesignValues>(key: K, value: DesignValues[K]) => setValues((v) => ({ ...v, [key]: value }));
+  const ctx = <K extends keyof UseContext>(key: K, value: UseContext[K]) => setContext((c) => ({ ...c, [key]: value }));
   const num = (key: "mainsVoltage" | "peakWorkingVoltage" | "rmsWorkingVoltage" | "altitude") => (
     <input type="number" min="0" step="any" value={input[key]} onChange={(e) => set(key, Number(e.target.value))} />
   );
-  const pick = <K extends "overvoltageCategory" | "pollutionDegree" | "materialGroup">(key: K, values: readonly InsulationInput[K][]) => (
-    <select value={input[key]} onChange={(e) => set(key, e.target.value as InsulationInput[K])}>
-      {values.map((v) => <option key={v} value={v}>{v}</option>)}
+  const choose = <K extends keyof UseContext>(key: K, options: [UseContext[K], string][]) => (
+    <select value={String(context[key])} onChange={(e) => ctx(key, options.find(([v]) => String(v) === e.target.value)![0])}>
+      {options.map(([v, label]) => <option key={String(v)} value={String(v)}>{label}</option>)}
     </select>
   );
 
@@ -45,17 +64,34 @@ export function InsulationCalc({ connectedToMains, onTables }: { connectedToMain
         Fill in one insulation barrier, for example primary to secondary across the transformer and
         the PCB slot. Do it again for each barrier in your design.
       </p>
+      <h3>Your product</h3>
       <div className="calc-inputs">
-        <label><input type="checkbox" checked={input.connectedToMains} onChange={(e) => set("connectedToMains", e.target.checked)} /> Circuit is connected to the mains</label>
+        <label>How it connects to the mains {choose("connection", [["plug", "Plugs into a socket"], ["fixed", "Wired into the building installation"]])}</label>
+        <label>Where it is used {choose("environment", [["indoor", "Home or office, indoors"], ["harsh", "Industrial, or outdoors"]])}</label>
+        <label>Protection class {choose("productClass", [["II", "Class II: no protective earth"], ["I", "Class I: has a protective earth"]])}</label>
+        <label className="span2">Barrier you are checking {choose("barrier", [
+          ["mains_to_touchable", "Mains to touchable parts or the low-voltage output"],
+          ["mains_to_earth", "Mains to earthed metal"],
+          ["line_to_neutral", "Line to neutral, before the fuse"],
+        ])}</label>
+        <label className="wide"><input type="checkbox" checked={context.sealed} onChange={(e) => ctx("sealed", e.target.checked)} /> This area is potted, encapsulated or has a qualified conformal coating</label>
+      </div>
+
+      <h3>Set by the standard</h3>
+      <dl className="settings">
+        <dt>Overvoltage category</dt><dd><strong>{settings.overvoltageCategory}</strong>. {settings.reasons.overvoltageCategory}</dd>
+        <dt>Pollution degree</dt><dd><strong>{settings.pollutionDegree}</strong>. {settings.reasons.pollutionDegree}</dd>
+        <dt>Insulation</dt><dd><strong>{settings.insulation}</strong>. {settings.reasons.insulation}</dd>
+      </dl>
+
+      <h3>Your design</h3>
+      <div className="calc-inputs">
+        <label className="wide"><input type="checkbox" checked={values.connectedToMains} onChange={(e) => set("connectedToMains", e.target.checked)} /> This circuit is connected to the mains</label>
         <label>Mains voltage (V rms) {num("mainsVoltage")}</label>
-        <label>Overvoltage category {pick("overvoltageCategory", overvoltageCategories)}</label>
-        <label>Pollution degree {pick("pollutionDegree", pollutionDegrees)}</label>
-        <label>Material group of PCB / plastic {pick("materialGroup", materialGroups)}</label>
         <label>
-          Insulation
-          <select value={input.insulation} onChange={(e) => set("insulation", e.target.value as InsulationInput["insulation"])}>
-            <option value="basic">Basic or supplementary</option>
-            <option value="reinforced">Reinforced or double</option>
+          Material group of PCB / plastic
+          <select value={values.materialGroup} onChange={(e) => set("materialGroup", e.target.value as DesignValues["materialGroup"])}>
+            {materialGroups.map((g) => <option key={g} value={g}>{g}</option>)}
           </select>
         </label>
         <label>Peak working voltage (V) {num("peakWorkingVoltage")}</label>
@@ -64,11 +100,17 @@ export function InsulationCalc({ connectedToMains, onTables }: { connectedToMain
       </div>
       <p className="hint">
         Measure the working voltages across the barrier on your prototype, including the transformer's
-        ringing. Material group comes from the CTI on the laminate or plastic data sheet; without it,
-        assume group III.
+        ringing. The material group comes from the CTI on the laminate or plastic data sheet. Without a
+        CTI, keep group III and type the group IIIb values in that column of your design tables.
       </p>
 
-      {empty ? (
+      {settings.insulation === "functional" ? (
+        <p className="settle">
+          <strong>No fixed distance for functional insulation.</strong> The lab shorts this barrier in
+          the fault tests and checks that nothing hazardous happens, such as fire or a blown track
+          that bridges to a safe part.
+        </p>
+      ) : empty ? (
         <p className="settle">
           <strong>No design tables yet.</strong> Type the clearance and creepage tables from your copy
           of the standard once, and this calculator gives the distances in mm.{" "}

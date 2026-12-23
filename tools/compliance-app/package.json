@@ -1,7 +1,7 @@
 {
   "name": "compliance-app",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,7 +11,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "app": "npm run build && electron .",
-    "exe": "npm run build && electron-builder --win portable"
+    "exe": "npm run build && electron-builder --win portable",
+    "html": "npm run build && node -e \"require('fs').mkdirSync('app',{recursive:true});require('fs').copyFileSync('dist/index.html','app/index.html')\""
   },
   "dependencies": {
     "react": "^19.3.1",
