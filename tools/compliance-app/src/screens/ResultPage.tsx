@@ -1,7 +1,11 @@
 import type { Assessment, Requirement, Verdict } from "../engine/assess";
 import { testPlan, testsForRule, type ApplicableTest, type PlannedTest } from "../engine/testPlan";
-import { checkSheet, markets, productFamilies, questions, type Answers } from "../questions";
+import { useState } from "react";
+import type { SimilarSearch } from "../engine/similarSearch";
+import { typeOf } from "../productTypes";
+import { checkSheet, markets, questions, type Answers } from "../questions";
 import { testGroups, type Lookup } from "../schema/schema";
+import { InsulationCalc } from "./InsulationCalc";
 
 const verdictLabels: Record<Verdict, string> = {
   required: "Required",
@@ -16,21 +20,33 @@ type Props = {
   lookups: Lookup[];
   /** The verification tests that apply to this product. */
   tests: ApplicableTest[];
+  similar: SimilarSearch[];
+  /** The saved product's name, or null when these answers were never saved. */
+  savedName: string | null;
+  /** Saves the answers as a new version and returns its number. */
+  onSave: (name: string, note: string) => number;
   onChange: () => void;
+  onHome: () => void;
+  onTables: () => void;
 };
 
-export function ResultPage({ answers, assessment, labQuestions, lookups, tests, onChange }: Props) {
+export function ResultPage(props: Props) {
+  const { answers, assessment, labQuestions, lookups, tests, similar, onChange, onHome, onTables } = props;
+  const hint = typeOf(answers).standardHint;
   return (
     <>
       <h1>{assessment.kind === "specialist" ? "Talk to a specialist first" : "What your product needs"}</h1>
       <p className="lead">{describe(answers)}</p>
       <div className="actions">
         <button type="button" onClick={onChange}>Change answers</button>
+        <button type="button" className="quiet" onClick={onHome}>Back to start</button>
         {assessment.kind === "answer" && (
           // The browser's print window can save a PDF, so no PDF library is needed.
           <button type="button" className="quiet" onClick={() => window.print()}>Print or save as PDF</button>
         )}
       </div>
+      {assessment.kind === "answer" && <SavePanel {...props} />}
+      {hint && assessment.kind === "answer" && <p className="settle"><strong>About your product type.</strong> {hint}</p>}
 
       {assessment.kind === "specialist" ? (
         <>
@@ -68,6 +84,9 @@ export function ResultPage({ answers, assessment, labQuestions, lookups, tests, 
             </section>
           ))}
           {tests.length > 0 && <TestPlan plan={testPlan(tests, assessment)} />}
+          {tests.some((t) => t.test.id === "S-CREEPAGE") && (
+            <InsulationCalc connectedToMains={answers.choices.powerSource !== "low_voltage"} onTables={onTables} />
+          )}
           {labQuestions.length > 0 && (
             <section>
               <h2>Questions to ask the lab or the authority</h2>
@@ -75,10 +94,51 @@ export function ResultPage({ answers, assessment, labQuestions, lookups, tests, 
               <ul>{labQuestions.map((q) => <li key={q}>{q}</li>)}</ul>
             </section>
           )}
+          {similar.length > 0 && <SimilarSearches searches={similar} />}
           {lookups.length > 0 && <SimilarProducts lookups={lookups} />}
         </>
       )}
     </>
+  );
+}
+
+/** Saves the answers as a version of a named product. */
+function SavePanel({ answers, savedName, onSave }: Props) {
+  const [name, setName] = useState(savedName ?? answers.description ?? "");
+  const [note, setNote] = useState("");
+  const [message, setMessage] = useState("");
+  return (
+    <form className="save" onSubmit={(e) => {
+      e.preventDefault();
+      const version = onSave(name.trim() || typeOf(answers).label, note.trim());
+      setNote("");
+      setMessage(`Saved as version ${version}. Find it under “My products” on the start page.`);
+    }}>
+      <label>Product name <input type="text" value={name} placeholder="Sensor box rev B" onChange={(e) => setName(e.target.value)} /></label>
+      <label>What changed <input type="text" value={note} placeholder="Optional, e.g. added Wi-Fi" onChange={(e) => setNote(e.target.value)} /></label>
+      <button type="submit">{savedName ? "Save new version" : "Save"}</button>
+      {message && <p role="status" className="hint">{message}</p>}
+    </form>
+  );
+}
+
+function SimilarSearches({ searches }: { searches: SimilarSearch[] }) {
+  return (
+    <section>
+      <h2>Existing products close to yours</h2>
+      <p>
+        These searches use your answers to find real products like yours that are on sale or approved
+        today. Look at their labels, certificates and test reports to compare with your list.
+      </p>
+      <ul className="lookups">
+        {searches.map((s) => (
+          <li key={s.name}>
+            <a href={s.url} target="_blank" rel="noreferrer">{s.name}</a>
+            <p>{s.what}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -138,6 +198,7 @@ function TestPlan({ plan }: { plan: PlannedTest[] }) {
                   </label>
                   <p className="standard">{test.standard}</p>
                   <p>{test.checks}</p>
+                  <p className="design"><strong>For your design:</strong> {test.design}</p>
                   {test.note && <p className="hint">Note: {test.note}</p>}
                   {!certain && <p className="hint">This depends on a question you were not sure about.</p>}
                 </li>
@@ -224,7 +285,7 @@ function Card({ requirement, tests }: { requirement: Requirement; tests: Applica
 
 /** Repeats the answers at the top, so a printed page makes sense on its own. */
 function describe(answers: Answers): string {
-  const family = labelOf(productFamilies, answers.productFamily);
+  const family = typeOf(answers).label;
   if (answers.productFamily === "specialist") return family;
   // Questions that were not shown have no answer, so they are skipped.
   const parts = questions
@@ -234,7 +295,7 @@ function describe(answers: Answers): string {
   if (yes.length > 0) parts.push(`Also: ${yes.join("; ")}.`);
   if (answers.launchDate) parts.push(`Launch: ${answers.launchDate}.`);
   // The long family label is only for choosing, so use the user's own words here.
-  const name = answers.productFamily === "other_device" ? answers.description || "Unnamed device" : family;
+  const name = answers.description || family;
   return `${name}. ${parts.join(" ")}`;
 }
 

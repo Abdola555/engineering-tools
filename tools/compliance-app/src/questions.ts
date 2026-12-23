@@ -149,6 +149,8 @@ export const checkChoices: readonly Choice[] = [
 
 export type Answers = {
   productFamily: ProductFamily;
+  /** The product type chosen on the form (src/productTypes.ts). Older saves have none. */
+  productType?: string;
   /** The user's own words, shown on the result so a lab can follow it. */
   description: string;
   markets: Market[];

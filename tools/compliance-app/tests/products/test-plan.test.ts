@@ -76,7 +76,7 @@ describe("the test plan names the requirements behind each test", () => {
 });
 
 describe("test file checks", () => {
-  const test = { id: "T", group: "emc", name: "n", standard: "s", families: ["other_device"], when: { field: "hasBattery", is: "yes" }, checks: "c" };
+  const test = { id: "T", group: "emc", name: "n", standard: "s", families: ["other_device"], when: { field: "hasBattery", is: "yes" }, checks: "c", design: "d" };
   const load = (change: object) => () => checkData([], [], [], [{ ...test, ...change }]);
 
   it("accepts a correct test", () => expect(load({})).not.toThrow());

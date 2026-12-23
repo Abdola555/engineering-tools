@@ -2,6 +2,10 @@
 // Links to sources and lookup sites open in the normal browser, not inside the app.
 const { app, BrowserWindow, shell, Menu } = require("electron");
 const path = require("node:path");
+const fs = require("node:fs");
+
+// The packaged .exe carries its own icon. This one is for `npm run app`.
+const devIcon = path.join(__dirname, "..", "build", "icon.png");
 
 function createWindow() {
   const win = new BrowserWindow({
@@ -9,6 +13,7 @@ function createWindow() {
     height: 850,
     title: "What does my product need?",
     autoHideMenuBar: true,
+    ...(fs.existsSync(devIcon) ? { icon: devIcon } : {}),
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,

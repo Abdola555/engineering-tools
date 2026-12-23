@@ -116,3 +116,56 @@ footer { color: var(--muted); font-size: .875rem; margin-top: 2.5rem; }
 
 .settle { border-color: var(--likely); margin-top: 1.5rem; }
 .after-list { margin-top: .75rem; }
+
+/* Start page, product types, saving and the insulation calculator. */
+.actions.top { margin-bottom: 1rem; }
+label.button {
+  display: inline-block; font-weight: 600; cursor: pointer; padding: .65rem 1.1rem;
+  border: 1px solid var(--action); border-radius: 6px; color: var(--action);
+}
+label.button:focus-within { outline: 3px solid var(--action); outline-offset: 2px; }
+button.small { padding: .3rem .7rem; font-size: .9rem; }
+.error { color: var(--required); }
+.types { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .6rem; }
+.type-card {
+  display: flex; gap: .65rem; align-items: baseline; cursor: pointer;
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .7rem .85rem;
+}
+.type-card:has(input:checked) { border-color: var(--action); box-shadow: 0 0 0 1px var(--action); }
+.type-card input { accent-color: var(--action); flex: none; }
+.type-card .hint { display: block; margin: .15rem 0 0; }
+.products { list-style: none; padding: 0; }
+.products li { border-top: 1px solid var(--line); padding: .8rem 0; display: grid; gap: .5rem; }
+.row-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+select {
+  font: inherit; color: inherit; background: var(--card); max-width: 100%;
+  border: 1px solid var(--muted); border-radius: 6px; padding: .45rem .5rem;
+}
+.save {
+  display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin: 1.25rem 0 0;
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .9rem 1rem;
+}
+.save label { display: grid; gap: .25rem; flex: 1 1 12rem; font-size: .925rem; color: var(--muted); }
+.save p { flex-basis: 100%; margin: 0; }
+.design { font-size: .925rem; }
+.calc-inputs { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .75rem 1rem; margin: 1rem 0; }
+.calc-inputs label { display: grid; gap: .25rem; font-size: .925rem; color: var(--muted); }
+.calc-inputs label:first-child { display: flex; align-items: center; grid-column: 1 / -1; color: var(--ink); }
+input[type="number"] {
+  font: inherit; color: inherit; background: var(--card); width: 100%;
+  border: 1px solid var(--muted); border-radius: 6px; padding: .45rem .55rem;
+}
+.calc-results { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+.calc-results .result { margin-bottom: .75rem; }
+.big { font-size: 1.35rem; font-weight: 700; color: var(--action); }
+details { font-size: .9rem; color: var(--muted); }
+.grid-wrap { overflow-x: auto; }
+.grid { border-collapse: collapse; margin-bottom: .5rem; }
+.grid th { font-size: .8rem; font-weight: 600; color: var(--muted); text-align: left; padding: .25rem; vertical-align: bottom; }
+.grid td { padding: .15rem; }
+.grid input { min-width: 5.5rem; padding: .3rem .4rem; }
+.actions.sticky { position: sticky; bottom: 0; background: var(--page); padding: .75rem 0; margin-top: 1.5rem; }
+
+@media print {
+  .save, .calc-inputs, .row-actions, .actions.top { display: none; }
+}

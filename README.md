@@ -13,7 +13,7 @@ in Excel. No installation needed.
 |------|-------------|---------|--------|
 | [Flyback Transformer Verifier](./tools/flyback-transformer-verifier/) | Design verification and sample inspection for flyback/SMPS transformers | v1.1 | ✅ Active |
 | [Transformer Core & Bobbin Database](./tools/transformer-core-bobbin-database/) | Ferrite cores, coil formers, materials and AWG data with live sizing and winding-window calculators (Excel) | v1.0 | ✅ Active |
-| [Compliance App: What does my product need?](./tools/compliance-app/) | Verification guide for Egypt and Saudi Arabia: the standards and certificates a product likely needs, the tests it must pass (safety, EMC such as surge and ESD, radio, battery) and the source behind each answer | v0.1 | 🧪 Beta, rules in draft |
+| [Compliance App: What does my product need?](./tools/compliance-app/) | Verification guide for Egypt and Saudi Arabia: the standards and certificates a product likely needs, the tests it must pass (safety, EMC such as surge and ESD, radio, battery), what they mean for the design, a clearance/creepage calculator, saved product versions and links to similar existing products | v0.2 | 🧪 Beta, rules in draft |
 
 ---
 

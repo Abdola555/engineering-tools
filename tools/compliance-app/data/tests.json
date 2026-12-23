@@ -11,7 +11,8 @@
     "when": {
       "all": []
     },
-    "checks": "Measures the current and power the product draws at its rated voltages, to confirm the values on the rating label."
+    "checks": "Measures the current and power the product draws at its rated voltages, to confirm the values on the rating label.",
+    "design": "Set the rated input voltage range and current on the label from measurements on your final design, with margin for the tolerance the standard allows."
   },
   {
     "id": "S-HEATING",
@@ -25,7 +26,8 @@
     "when": {
       "all": []
     },
-    "checks": "Runs the product at full load until temperatures settle, and checks that components, insulation and touchable surfaces stay within their allowed temperatures."
+    "checks": "Runs the product at full load until temperatures settle, and checks that components, insulation and touchable surfaces stay within their allowed temperatures.",
+    "design": "Check the temperature rating of the transformer insulation class, electrolytic capacitors, optocouplers, wire insulation and plastics against the hottest point at full load and highest ambient. Touchable surfaces have lower limits than internal parts."
   },
   {
     "id": "S-HIPOT",
@@ -41,6 +43,7 @@
       "is": "mains"
     },
     "checks": "Applies a high test voltage across the insulation between mains parts and touchable or low-voltage parts, to prove it does not break down.",
+    "design": "The test voltage depends on the insulation type (basic or reinforced) and the working voltage. It sets the transformer's insulation system, the Y-capacitor rating and the spacing on the PCB.",
     "note": "Run it again after the heating, humidity and mechanical tests: the lab checks that the insulation survived them."
   },
   {
@@ -56,7 +59,8 @@
       "field": "powerSource",
       "is": "mains"
     },
-    "checks": "Measures the current that could flow through a person who touches the product, in normal use and with a supply fault."
+    "checks": "Measures the current that could flow through a person who touches the product, in normal use and with a supply fault.",
+    "design": "The total Y-capacitance from mains to the output or enclosure sets the touch current. Size the EMC filter's Y-capacitors with this limit in mind."
   },
   {
     "id": "S-EARTH",
@@ -72,6 +76,7 @@
       "is": "mains"
     },
     "checks": "Passes a high current through the earth path and measures its resistance, to show the earth connection can carry a fault current safely.",
+    "design": "Size the earth conductor, the earth terminal and the PCB earth track to carry the test current, and keep the earth path short.",
     "note": "Only for products with a protective earth (Class I)."
   },
   {
@@ -88,6 +93,7 @@
       "is": "mains"
     },
     "checks": "Measures the distances through air and along surfaces between mains parts and safe parts on the PCB, transformer and enclosure, and checks the insulation materials.",
+    "design": "Driven by working voltage (peak and RMS), mains transient voltage (overvoltage category), pollution degree, material group (CTI) of the PCB and plastics, altitude and insulation type. Use the insulation calculator above to get the distances.",
     "note": "Measure your own layout and transformer before you send samples, because a failure here means a new PCB."
   },
   {
@@ -102,7 +108,8 @@
     "when": {
       "all": []
     },
-    "checks": "Shorts or opens chosen components one at a time and blocks the ventilation, then checks that there is no fire, no shock hazard and no dangerous temperature."
+    "checks": "Shorts or opens chosen components one at a time and blocks the ventilation, then checks that there is no fire, no shock hazard and no dangerous temperature.",
+    "design": "Each single fault must stay safe: plan the fuse rating, the current limiting, flame-rated parts near hot components, and what happens if the feedback loop or an optocoupler fails."
   },
   {
     "id": "S-OVERLOAD",
@@ -115,7 +122,8 @@
     "when": {
       "all": []
     },
-    "checks": "Shorts and overloads the output, and checks that the adapter limits or shuts down safely without fire or damaged insulation."
+    "checks": "Shorts and overloads the output, and checks that the adapter limits or shuts down safely without fire or damaged insulation.",
+    "design": "Design the over-current and short-circuit protection of the output, and check that the transformer and output parts survive until it trips."
   },
   {
     "id": "S-MECH",
@@ -129,7 +137,8 @@
     "when": {
       "all": []
     },
-    "checks": "Pushes, strikes and drops the product, then checks that no hazardous part became reachable and that the insulation still holds."
+    "checks": "Pushes, strikes and drops the product, then checks that no hazardous part became reachable and that the insulation still holds.",
+    "design": "The enclosure wall thickness, snap fits and screw bosses must keep hazardous parts unreachable after force, impact and drop."
   },
   {
     "id": "S-MATERIAL",
@@ -144,6 +153,7 @@
       "all": []
     },
     "checks": "Checks that the enclosure, PCB and other plastic parts have the needed flammability class.",
+    "design": "Choose enclosure, PCB laminate, connector and bobbin materials with a flammability class that suits the power level and distance from hot or arcing parts.",
     "note": "Keep the supplier's flammability certificate for each plastic part and for the PCB laminate."
   },
   {
@@ -159,7 +169,8 @@
       "field": "powerSource",
       "is": "mains"
     },
-    "checks": "Presses a steel ball into heated plastic parts that hold mains parts in place, to check that they do not soften too much."
+    "checks": "Presses a steel ball into heated plastic parts that hold mains parts in place, to check that they do not soften too much.",
+    "design": "Use plastics with enough heat resistance for parts that hold mains terminals, the bobbin and the mains connector."
   },
   {
     "id": "S-MARKING",
@@ -173,7 +184,8 @@
     "when": {
       "all": []
     },
-    "checks": "Checks the rating label, symbols and warnings, and rubs the label with water and a solvent to show it stays readable."
+    "checks": "Checks the rating label, symbols and warnings, and rubs the label with water and a solvent to show it stays readable.",
+    "design": "Plan the label content (ratings, symbols, maker, model) and a label material that survives the rub test."
   },
   {
     "id": "S-SWITCHING",
@@ -187,7 +199,8 @@
       "field": "switchesMains",
       "is": "yes"
     },
-    "checks": "Checks that each relay or switch is certified for the load it switches, and that a welded contact cannot create a hazard."
+    "checks": "Checks that each relay or switch is certified for the load it switches, and that a welded contact cannot create a hazard.",
+    "design": "Pick relays rated for the real load type (resistive, motor or lamp inrush) and check the relay's own insulation rating between coil and contacts."
   },
   {
     "id": "P-PLUG",
@@ -203,6 +216,7 @@
       "is": "mains"
     },
     "checks": "Covers the plug's dimensions, pin strength, heating and cord anchorage.",
+    "design": "Buy a plug or cord set that already has a report for the market's plug type, rather than designing your own.",
     "note": "The plug or cord supplier normally provides this report. You rarely test it yourself."
   },
   {
@@ -226,7 +240,8 @@
         }
       ]
     },
-    "checks": "Measures the electrical noise the product sends back along its power cable. For a product powered by an adapter, it is measured at the adapter's mains input."
+    "checks": "Measures the electrical noise the product sends back along its power cable. For a product powered by an adapter, it is measured at the adapter's mains input.",
+    "design": "Sets the size of the input EMC filter (X- and Y-capacitors, common-mode choke) and depends on the switching frequency and the layout of the switching loop."
   },
   {
     "id": "E-RE",
@@ -240,7 +255,8 @@
     "when": {
       "all": []
     },
-    "checks": "Measures the radio noise the product gives off into the air, in a shielded room or an open test site."
+    "checks": "Measures the radio noise the product gives off into the air, in a shielded room or an open test site.",
+    "design": "Driven by fast switching edges, loop areas, cable lengths and shielding. Keep switching loops small, and add filtering on cables that leave the enclosure."
   },
   {
     "id": "E-HARM",
@@ -256,6 +272,7 @@
       "is": "mains"
     },
     "checks": "Measures how distorted the current drawn from the mains is.",
+    "design": "Above a certain input power, a power factor correction stage may be needed. Ask the lab whether your power level is exempt.",
     "note": "Low-power products can be exempt. Ask the lab."
   },
   {
@@ -271,7 +288,8 @@
       "field": "powerSource",
       "is": "mains"
     },
-    "checks": "Checks that the product's load changes do not make the mains voltage flicker for other users."
+    "checks": "Checks that the product's load changes do not make the mains voltage flicker for other users.",
+    "design": "Watch for large load steps, such as heaters, motors or inrush current, that switch often."
   },
   {
     "id": "E-ESD",
@@ -285,7 +303,8 @@
     "when": {
       "all": []
     },
-    "checks": "Applies static discharges to touchable surfaces and to nearby metal planes, and checks that the product keeps working or recovers by itself."
+    "checks": "Applies static discharges to touchable surfaces and to nearby metal planes, and checks that the product keeps working or recovers by itself.",
+    "design": "Protect touchable connectors and buttons with TVS diodes or spark gaps, keep sensitive tracks away from openings, and plan the ground path for the discharge current."
   },
   {
     "id": "E-RS",
@@ -299,7 +318,8 @@
     "when": {
       "all": []
     },
-    "checks": "Exposes the product to strong radio fields over a range of frequencies, like those from nearby phones and transmitters."
+    "checks": "Exposes the product to strong radio fields over a range of frequencies, like those from nearby phones and transmitters.",
+    "design": "Filter and decouple sensitive analog inputs and reset lines, and keep long internal wiring short."
   },
   {
     "id": "E-EFT",
@@ -315,6 +335,7 @@
       "is": "mains"
     },
     "checks": "Injects fast bursts of spikes, like those from switching motors and relays, into the mains cable.",
+    "design": "Mains filtering and good decoupling at the input handle most of it. Check that the controller does not reset during the burst.",
     "note": "Long signal and DC cables can be tested too. Ask the lab which ports apply."
   },
   {
@@ -331,6 +352,7 @@
       "is": "mains"
     },
     "checks": "Applies high-energy pulses, like those from lightning and grid switching, to the mains cable, between the lines and to earth.",
+    "design": "Sets the input varistor or TVS rating, the fuse I²t that must survive the surge, the inrush limiter, and the spacing between line, neutral and earth.",
     "note": "Choose the input fuse, varistor and spacing before you freeze the PCB."
   },
   {
@@ -345,7 +367,8 @@
       "field": "hasNetworkPort",
       "is": "yes"
     },
-    "checks": "Applies surge pulses to cables that run long distances or leave the building, such as Ethernet or telephone lines."
+    "checks": "Applies surge pulses to cables that run long distances or leave the building, such as Ethernet or telephone lines.",
+    "design": "Add protection (gas discharge tube, TVS) and enough isolation on the Ethernet or telephone port."
   },
   {
     "id": "E-CS",
@@ -368,7 +391,8 @@
         }
       ]
     },
-    "checks": "Injects radio-frequency disturbance into the cables, which pick up nearby transmitters like antennas."
+    "checks": "Injects radio-frequency disturbance into the cables, which pick up nearby transmitters like antennas.",
+    "design": "Add common-mode filtering on cables that leave the product, and keep analog circuits away from the cable entry."
   },
   {
     "id": "E-MAG",
@@ -383,6 +407,7 @@
       "all": []
     },
     "checks": "Places the product in a strong magnetic field at mains frequency.",
+    "design": "Keep Hall sensors and magnetic pickups away from transformers and current loops, or shield them.",
     "note": "Only if it has parts that are sensitive to magnetic fields, such as Hall sensors."
   },
   {
@@ -398,7 +423,8 @@
       "field": "powerSource",
       "is": "mains"
     },
-    "checks": "Drops or cuts the mains voltage briefly, and checks that the product recovers safely without damage or lost settings."
+    "checks": "Drops or cuts the mains voltage briefly, and checks that the product recovers safely without damage or lost settings.",
+    "design": "Hold-up time depends on the bulk capacitor size. Decide how the product should behave after a short drop or cut: carry on, or restart safely."
   },
   {
     "id": "R-SPECTRUM",
@@ -414,6 +440,7 @@
       "is": "yes"
     },
     "checks": "Measures the radio's transmit power, frequencies, bandwidth and unwanted emissions, and how it shares the band with other users.",
+    "design": "Use a certified module where you can, follow its layout guide and antenna rules, and do not exceed the antenna gain it was tested with.",
     "note": "A certified radio module helps, but most authorities still want reports on the finished product."
   },
   {
@@ -429,7 +456,8 @@
       "field": "hasRadio",
       "is": "yes"
     },
-    "checks": "Runs the emission and immunity tests with the radio switched on, and checks that the radio link keeps working."
+    "checks": "Runs the emission and immunity tests with the radio switched on, and checks that the radio link keeps working.",
+    "design": "Keep switching noise away from the radio's frequency band, because it can block the receiver."
   },
   {
     "id": "R-EXPOSURE",
@@ -444,7 +472,8 @@
       "field": "hasRadio",
       "is": "yes"
     },
-    "checks": "Shows that the radio field near people is within the exposure limits, by calculation or measurement."
+    "checks": "Shows that the radio field near people is within the exposure limits, by calculation or measurement.",
+    "design": "Transmit power, antenna gain, duty cycle and the distance from the body decide whether a simple calculation is enough."
   },
   {
     "id": "R-GNSS",
@@ -458,7 +487,8 @@
       "field": "hasGps",
       "is": "yes"
     },
-    "checks": "Checks that the GPS receiver tolerates strong nearby signals and does not cause interference."
+    "checks": "Checks that the GPS receiver tolerates strong nearby signals and does not cause interference.",
+    "design": "Keep the GPS antenna away from noisy switching circuits and from the other radios' antennas."
   },
   {
     "id": "B-CELL",
@@ -473,6 +503,7 @@
       "is": "yes"
     },
     "checks": "Tests the cells and pack for overcharge, external short circuit, crushing, heating and other abuse.",
+    "design": "Buy cells or packs that already have this report, with a protection circuit for over-charge, over-discharge and over-current.",
     "note": "The cell or pack supplier normally provides this report."
   },
   {
@@ -487,7 +518,8 @@
       "field": "hasBattery",
       "is": "yes"
     },
-    "checks": "Altitude, temperature, vibration, shock and short-circuit tests that lithium batteries need before they can be shipped by air, sea or road."
+    "checks": "Altitude, temperature, vibration, shock and short-circuit tests that lithium batteries need before they can be shipped by air, sea or road.",
+    "design": "Choose cells that already passed UN 38.3. The final pack or product may need its own report."
   },
   {
     "id": "B-CHARGING",
@@ -501,7 +533,8 @@
       "field": "hasBattery",
       "is": "yes"
     },
-    "checks": "Applies faults to the product's charging circuit, such as a failed charge controller, to show the battery cannot overcharge or overheat."
+    "checks": "Applies faults to the product's charging circuit, such as a failed charge controller, to show the battery cannot overcharge or overheat.",
+    "design": "Design the charger so that one failed part cannot overcharge the cell: add an independent protection, and use a temperature sensor if the cell supplier asks for one."
   },
   {
     "id": "V-IP",
@@ -515,7 +548,8 @@
       "field": "usedOutdoors",
       "is": "yes"
     },
-    "checks": "Sprays or immerses the product and exposes it to dust, then checks inside, to prove the IP code you claim."
+    "checks": "Sprays or immerses the product and exposes it to dust, then checks inside, to prove the IP code you claim.",
+    "design": "Sets the enclosure design: gaskets, cable glands, vent membranes and the position of openings."
   },
   {
     "id": "V-CLIMATE",
@@ -537,7 +571,8 @@
         }
       ]
     },
-    "checks": "Runs the product at the cold, heat and humidity it will meet in use, and checks that it still works and stays safe."
+    "checks": "Runs the product at the cold, heat and humidity it will meet in use, and checks that it still works and stays safe.",
+    "design": "Choose components rated for the operating temperature range, and consider conformal coating against condensation."
   },
   {
     "id": "V-UV",
@@ -551,7 +586,8 @@
       "field": "usedOutdoors",
       "is": "yes"
     },
-    "checks": "Checks that plastic parts exposed to sunlight keep their strength and flammability class."
+    "checks": "Checks that plastic parts exposed to sunlight keep their strength and flammability class.",
+    "design": "Use UV-stabilised plastics for parts in direct sunlight."
   },
   {
     "id": "VH-TRANSIENTS",
@@ -565,7 +601,8 @@
       "field": "inVehicle",
       "is": "yes"
     },
-    "checks": "Applies the voltage spikes that appear on a vehicle supply when loads switch, and checks the device survives and keeps working."
+    "checks": "Applies the voltage spikes that appear on a vehicle supply when loads switch, and checks the device survives and keeps working.",
+    "design": "Add a TVS and input filter on the vehicle supply, and choose a regulator that withstands the transient."
   },
   {
     "id": "VH-SUPPLY",
@@ -579,7 +616,8 @@
       "field": "inVehicle",
       "is": "yes"
     },
-    "checks": "Checks the device through the voltage dip of engine starting, the overvoltage after a battery disconnects, and a reversed battery connection."
+    "checks": "Checks the device through the voltage dip of engine starting, the overvoltage after a battery disconnects, and a reversed battery connection.",
+    "design": "Plan reverse-polarity protection, operation through engine-start dips, and load-dump protection on the supply input."
   },
   {
     "id": "VH-EMC",
@@ -594,6 +632,7 @@
       "is": "yes"
     },
     "checks": "Measures the noise the device puts into the vehicle and its immunity to the fields inside a vehicle.",
+    "design": "Filter the supply and signal lines, and use spread spectrum or slow edges on switching regulators.",
     "note": "In many markets these reports support the E-mark approval to UN ECE R10."
   },
   {
@@ -608,7 +647,8 @@
       "field": "inVehicle",
       "is": "yes"
     },
-    "checks": "Shakes and shocks the device as a moving vehicle does, then checks solder joints, connectors and mounting."
+    "checks": "Shakes and shocks the device as a moving vehicle does, then checks solder joints, connectors and mounting.",
+    "design": "Secure heavy parts (capacitors, inductors, connectors) with glue or brackets, and avoid relying on solder joints alone for mechanical strength."
   },
   {
     "id": "C-BASELINE",
@@ -622,6 +662,7 @@
       "field": "usesInternet",
       "is": "yes"
     },
-    "checks": "Reviews passwords, software updates, data protection and open network services against a baseline list. It is a review of the design and documents, not a lab measurement."
+    "checks": "Reviews passwords, software updates, data protection and open network services against a baseline list. It is a review of the design and documents, not a lab measurement.",
+    "design": "Plan unique passwords, secure software updates, a way to report vulnerabilities, and encryption for stored and sent data from the start."
   }
 ]

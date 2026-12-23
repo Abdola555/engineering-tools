@@ -105,6 +105,8 @@ export const verificationTestSchema = z.strictObject({
   families: z.array(familySchema).min(1),
   when: conditionSchema,
   checks: z.string().min(1),
+  // What the test means for the design: the parameters it drives, in your own words.
+  design: z.string().min(1),
   note: z.string().min(1).optional(),
 });
 

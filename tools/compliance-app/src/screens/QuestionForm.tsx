@@ -1,23 +1,27 @@
 import { useState, type FormEvent } from "react";
+import { productTypes, typeOf } from "../productTypes";
 import {
   checkChoices,
   checkSheet,
   markets,
-  productFamilies,
   questions,
   type Answers,
   type Choice,
   type Market,
-  type ProductFamily,
 } from "../questions";
 
-type Props = { initial: Answers | null; onSubmit: (answers: Answers) => void };
+type Props = { initial: Answers | null; onSubmit: (answers: Answers) => void; onHome: () => void };
 
-export function QuestionForm({ initial, onSubmit }: Props) {
-  // Kept in state because the choice decides which questions are shown.
-  const [family, setFamily] = useState<string | undefined>(initial?.productFamily);
-  const shown = questions.filter((q) => q.families.includes(family as ProductFamily));
+export function QuestionForm({ initial, onSubmit, onHome }: Props) {
+  // Kept in state because the type decides which questions are shown.
+  const [typeValue, setTypeValue] = useState<string | undefined>(initial ? typeOf(initial).value : undefined);
+  const type = productTypes.find((t) => t.value === typeValue);
+  const family = type?.family;
+  const shown = questions.filter((q) => family && q.families.includes(family));
   const firstMarkets = initial?.markets.length ? initial.markets : [markets[0].value];
+  // Saved answers win for the saved type. A newly chosen type fills in its usual answers.
+  const sameType = initial && type && typeOf(initial).value === type.value;
+  const defaults: Record<string, string> = sameType ? initial.choices : { ...initial?.choices, ...type?.presets };
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); // stop the browser from reloading the page
@@ -27,7 +31,8 @@ export function QuestionForm({ initial, onSubmit }: Props) {
     // Only questions on the screen are in the form, so hidden ones are left out.
     const ids = [...questions, ...checkSheet].map((q) => q.id).filter((id) => form.has(id));
     onSubmit({
-      productFamily: text("productFamily") as ProductFamily,
+      productFamily: type!.family,
+      productType: type!.value,
       description: text("description"),
       markets: form.getAll("markets") as Market[],
       launchDate: text("launchDate") || null, // an empty date box gives ""
@@ -37,24 +42,44 @@ export function QuestionForm({ initial, onSubmit }: Props) {
 
   return (
     <form onSubmit={handleSubmit}>
+      <div className="actions top">
+        <button type="button" className="quiet" onClick={onHome}>Back to start</button>
+      </div>
       <h1>What does my product need?</h1>
       <p className="lead">
-        Describe your design to see the standards and certificates it is likely to need, with the
-        source for each one.
+        Describe your design to see the standards and certificates it is likely to need, the tests
+        it must pass, and the source for each one.
       </p>
 
-      <Choices
-        name="productFamily"
-        text="What are you designing?"
-        choices={productFamilies}
-        selected={initial?.productFamily}
-        onSelect={setFamily}
-      />
+      <fieldset>
+        <legend>What are you designing?</legend>
+        <p className="hint">Your choice fills in the usual answers below. You can change any of them.</p>
+        <div className="types">
+          {productTypes.map((t) => (
+            <label key={t.value} className="type-card">
+              <input
+                type="radio"
+                name="productType"
+                value={t.value}
+                defaultChecked={t.value === typeValue}
+                onChange={() => setTypeValue(t.value)}
+                required
+              />
+              <span>
+                <strong>{t.label}</strong>
+                <span className="hint">{t.examples}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
-      {family === "other_device" && (
+      {/* A new key re-creates the fields, so a newly chosen type shows its own answers. */}
+      <div key={typeValue}>
+      {family !== undefined && family !== "specialist" && (
         <div className="field">
           <label htmlFor="description">Describe it in one line</label>
-          <p className="hint">Optional. It appears on the result, so a lab knows what you mean.</p>
+          <p className="hint">Optional. It appears on the result, so a lab knows what you mean, and it is used to search for similar products.</p>
           <input
             id="description"
             name="description"
@@ -67,9 +92,9 @@ export function QuestionForm({ initial, onSubmit }: Props) {
       )}
 
       {shown.map((q) => (
-        <Choices key={q.id} name={q.id} text={q.text} choices={q.choices} selected={initial?.choices[q.id]} />
+        <Choices key={q.id} name={q.id} text={q.text} choices={q.choices} selected={defaults[q.id]} />
       ))}
-      {family === "other_device" && <CheckSheet initial={initial} />}
+      {family === "other_device" && <CheckSheet defaults={defaults} />}
 
       {/* No rules exist for a specialist product, so more questions would waste time. */}
       {family !== undefined && family !== "specialist" && (
@@ -97,6 +122,7 @@ export function QuestionForm({ initial, onSubmit }: Props) {
           </div>
         </>
       )}
+      </div>
 
       <button type="submit">Show what I need</button>
     </form>
@@ -104,7 +130,7 @@ export function QuestionForm({ initial, onSubmit }: Props) {
 }
 
 /** A table with one line per feature, so the user never needs a product name. */
-function CheckSheet({ initial }: { initial: Answers | null }) {
+function CheckSheet({ defaults }: { defaults: Record<string, string> }) {
   return (
     <fieldset>
       <legend>Check sheet: what is true for your device?</legend>
@@ -126,7 +152,7 @@ function CheckSheet({ initial }: { initial: Answers | null }) {
                       type="radio"
                       name={check.id}
                       value={c.value}
-                      defaultChecked={initial?.choices[check.id] === c.value}
+                      defaultChecked={defaults[check.id] === c.value}
                       // A screen reader needs the full line, not only "Yes".
                       aria-label={`${check.text}: ${c.label}`}
                       required

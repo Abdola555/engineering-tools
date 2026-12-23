@@ -6,6 +6,13 @@ A free web app that helps hardware designers find the standards and certificates
 
 **Verification guide:** each result card lists the tests the product must pass (for example surge, ESD, hi-pot, radio and battery tests), and the result page ends with a full test plan to tick off with your lab.
 
+**Also in the app:**
+
+- **Product types** on the first page, such as LED driver, smart plug or IoT sensor. Each one fills in its usual answers.
+- **My products:** save a result, and each save becomes a version. Reopen any version from the start page and change one answer instead of filling in everything again. "Save to file" and "Open a saved file" move products between computers.
+- **Design guidance:** each test says what it means for your design. An insulation calculator gives clearance and creepage in mm from the tables you enter on the **Design tables** page (see the limits below).
+- **Existing products close to yours:** search links built from your answers (shops in your markets, FCC ID, Digi-Key).
+
 **Not written yet:** the EU. The app says "No answer yet" for it.
 
 ## Run it
@@ -38,6 +45,7 @@ Then open the address it prints, usually http://localhost:5173.
 | A verification test, or when it applies | `data/tests.json` |
 | Which tests a rule needs | `testGroups` in the rule, for example `["safety", "emc"]` |
 | A question or a check-sheet line | `src/questions.ts` |
+| A product type, its usual answers or its search words | `src/productTypes.ts` |
 | The expected answers for known products | `tests/products/` |
 
 Run `npm run check` after every change.
@@ -65,6 +73,7 @@ Confirm these points for Egypt with the authority:
 ## Two limits to keep
 
 - **No tables, limits or clause text from IEC standards.** IEC's [webstore terms](https://webstore.iec.ch/en/terms-conditions) restrict using its publications to develop software. Name the standard and explain it in your own words. This applies to `data/tests.json` too: name each test and say what it checks, but leave out test levels and pass limits.
+- **Clearance and creepage values are never in the code.** Each user types them from their own copy of the standard on the Design tables page. They are kept on that computer, or in a file the team shares privately. Never add that file to this repository.
 - **Similar products are a cross-check.** They never decide a verdict.
 
 This app is a first guide, not legal advice.
