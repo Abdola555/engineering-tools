@@ -1,0 +1,66 @@
+# What does my product need?
+
+A free web app that helps hardware designers find the standards and certificates their product is likely to need. It shows the source behind each answer.
+
+**Working now, for Egypt (the main market) and Saudi Arabia:** power adapters and chargers, and any other device through a check sheet of its features, so it needs no product name.
+
+**Not written yet:** the EU. The app says "No answer yet" for it.
+
+## Run it
+
+You need [Node.js](https://nodejs.org) 22.12 or newer. Open this folder in VS Code, open the terminal, and run:
+
+```
+npm install
+npm run dev
+```
+
+Then open the address it prints, usually http://localhost:5173.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Runs the app and refreshes it when you save a file |
+| `npm run check` | Checks the code, the rule files and the test products |
+| `npm run build` | Creates the website in `dist/` |
+
+## What to edit
+
+| To change | Edit |
+| --- | --- |
+| A rule for Egypt | `data/rules/eg.json` |
+| A rule for Saudi Arabia | `data/rules/sa.json` |
+| A source | `data/sources.json` |
+| A site for finding similar products | `data/lookups.json` |
+| A question or a check-sheet line | `src/questions.ts` |
+| The expected answers for known products | `tests/products/` |
+
+Run `npm run check` after every change.
+
+## Why nothing says "Required" yet
+
+"Required" appears only when a rule has an official source, was checked in the last six months, and is marked `verified`. The rule must also allow it: rules with `"verdict": "likely"` never go higher, because the answer depends on something the app does not ask. Every rule starts as `draft`, so every answer says "Likely, confirm first".
+
+To verify a rule:
+
+1. Open its source links and read the full text.
+2. Correct the rule if the source says something different.
+3. If the only source is a lab or trade body, find the regulator's own page and add it to `sources.json` as `official`.
+4. Set `"status": "verified"` and update `lastChecked`.
+
+Start with `EG-PLUG`. It has one short official source.
+
+Confirm these points for Egypt with the authority:
+
+- **EMC:** no obligatory Egyptian EMC standard was confirmed, so the app asks it as a question for the lab.
+- **EOS certificate or quality mark:** it is not confirmed which local products need one.
+- **Decree 96/2022:** it was amended in 2022, and its use today is not confirmed.
+- **GPS licence:** it is not confirmed who must hold it.
+
+## Two limits to keep
+
+- **No tables, limits or clause text from IEC standards.** IEC's [webstore terms](https://webstore.iec.ch/en/terms-conditions) restrict using its publications to develop software. Name the standard and explain it in your own words.
+- **Similar products are a cross-check.** They never decide a verdict.
+
+This app is a first guide, not legal advice.
+
+To learn how the code works, read [WALKTHROUGH.md](WALKTHROUGH.md).

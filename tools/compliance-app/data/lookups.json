@@ -1,0 +1,74 @@
+[
+  {
+    "id": "EOS-DATABASE",
+    "name": "Egyptian standards database (EOS)",
+    "url": "https://www.eos.org.eg/en/standards",
+    "markets": [
+      "EG"
+    ],
+    "when": {
+      "all": []
+    },
+    "lookFor": "Search a word for your product, open the result and read “Obligatory Status” and “Main Reference”. The second one often names the matching IEC standard.",
+    "limit": "It lists standards, not approved products. The scope is not always shown, and some English titles are old."
+  },
+  {
+    "id": "IECEE-CB",
+    "name": "IECEE certificate database",
+    "url": "https://www.iecee.org/certification/certificates/",
+    "markets": null,
+    "when": {
+      "all": []
+    },
+    "lookFor": "Open the public area and find a similar product. Compare the standards on its CB certificate with your list.",
+    "limit": "Only extracts are public, and some certificates are not shown at all."
+  },
+  {
+    "id": "GSO-TRACKING",
+    "name": "Gulf G-Mark tracking system",
+    "url": "https://www.gso.org.sa/en/conformity/conformity-tracking-system/",
+    "markets": [
+      "SA"
+    ],
+    "when": {
+      "field": "powerSource",
+      "is": "mains"
+    },
+    "lookFor": "Scan the QR code beside the G-Mark on a similar product, or browse marked products in the G-Mark phone app.",
+    "limit": "It covers the G-Mark only, not the other Saudi certificates."
+  },
+  {
+    "id": "VDE",
+    "name": "VDE approved products",
+    "url": "https://www.vde.com/en/institute/certificates",
+    "markets": null,
+    "when": {
+      "all": []
+    },
+    "lookFor": "Search the product category to see which similar products and components VDE has approved.",
+    "limit": "It lists VDE approvals only. VDE is a German certifier, not a market authority."
+  },
+  {
+    "id": "UL-PRODUCT-IQ",
+    "name": "UL Product iQ",
+    "url": "https://www.ul.com/resources/apps/product-iq",
+    "markets": null,
+    "when": {
+      "all": []
+    },
+    "lookFor": "Look up the certified parts inside similar products, and possible second sources.",
+    "limit": "It lists UL certifications only, and may ask you to create an account."
+  },
+  {
+    "id": "FCCID",
+    "name": "FCCID.io",
+    "url": "https://fccid.io/",
+    "markets": null,
+    "when": {
+      "field": "hasRadio",
+      "is": "yes"
+    },
+    "lookFor": "Search a similar wireless product to read its test reports and see its internal photos.",
+    "limit": "It shows US radio approvals only, and it is not run by the US regulator."
+  }
+]

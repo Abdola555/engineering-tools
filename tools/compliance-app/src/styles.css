@@ -1,0 +1,108 @@
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f4f6f5, #131917);
+  --card: light-dark(#ffffff, #1c2421);
+  --ink: light-dark(#17211d, #e8eeeb);
+  --muted: light-dark(#55625c, #a3b0aa);
+  --line: light-dark(#d3dad6, #35413c);
+  --action: light-dark(#0b6150, #6fd0b8);
+  --on-action: light-dark(#ffffff, #0d1f1a);
+  --required: light-dark(#a3271f, #ff9d94);
+  --likely: light-dark(#805300, #f0bd5e);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.55 "Segoe UI", system-ui, sans-serif;
+}
+
+main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1rem 3rem; }
+
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .5rem; }
+h2 { font-size: 1.4rem; margin: 2.5rem 0 .75rem; }
+h3 { font-size: 1.05rem; margin: 2rem 0 .75rem; }
+h4 { font-size: 1.1rem; margin: 0; }
+p { margin: 0 0 .75rem; }
+.lead { color: var(--muted); margin-bottom: 1.75rem; }
+
+fieldset, .field { border: 0; border-top: 1px solid var(--line); margin: 0; padding: 1.25rem 0; }
+/* Floated so the legend sits inside the padding, not on the border line. */
+legend { float: left; width: 100%; padding: 0; }
+legend + * { clear: both; }
+legend, .field > label { font-weight: 600; margin-bottom: .5rem; display: block; }
+.hint { color: var(--muted); font-size: .925rem; margin-bottom: .5rem; }
+
+.choice { display: flex; gap: .65rem; align-items: baseline; padding: .4rem 0; cursor: pointer; }
+.choice input { accent-color: var(--action); flex: none; }
+input[type="date"] {
+  font: inherit; color: inherit; background: var(--card);
+  border: 1px solid var(--muted); border-radius: 6px; padding: .5rem .65rem;
+}
+
+.sheet { width: 100%; border-collapse: collapse; }
+.sheet th { text-align: left; font-weight: 400; padding: .6rem .5rem .6rem 0; }
+.sheet thead th { color: var(--muted); font-size: .875rem; }
+.sheet thead th:not(:first-child), .sheet td { text-align: center; width: 4.2rem; padding: 0; }
+.sheet tbody tr { border-top: 1px solid var(--line); }
+/* The label fills the cell, so the area to tap is larger than the small circle. */
+.sheet td label { display: block; padding: .7rem 0; cursor: pointer; }
+.sheet input { accent-color: var(--action); margin: 0; }
+input[type="text"] {
+  font: inherit; color: inherit; background: var(--card); width: 100%;
+  border: 1px solid var(--muted); border-radius: 6px; padding: .5rem .65rem;
+}
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+button {
+  font: inherit; font-weight: 600; cursor: pointer; padding: .65rem 1.1rem;
+  color: var(--on-action); background: var(--action);
+  border: 1px solid var(--action); border-radius: 6px;
+}
+button.quiet { color: var(--action); background: transparent; }
+:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+article, .no-answer, .settle {
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+  padding: 1.1rem 1.25rem; margin: 0 0 1rem;
+}
+article header { display: flex; flex-wrap: wrap; gap: .25rem 1rem; justify-content: space-between; align-items: baseline; margin-bottom: .5rem; }
+.verdict { font-weight: 600; color: var(--muted); }
+.required .verdict { color: var(--required); }
+.likely .verdict { color: var(--likely); }
+
+dl { margin: 0 0 .75rem; display: grid; grid-template-columns: 7rem 1fr; gap: .4rem 1rem; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+ul { margin: 0; padding-left: 1.1rem; }
+.doubts { border-top: 1px solid var(--line); padding-top: .75rem; margin-bottom: .75rem; font-size: .925rem; }
+.sources { color: var(--muted); font-size: .875rem; margin: 0; }
+a { color: var(--action); }
+.lookups { list-style: none; padding: 0; }
+.lookups li { border-top: 1px solid var(--line); padding: .9rem 0; }
+.lookups a { font-weight: 600; }
+.lookups p { margin: 0; }
+footer { color: var(--muted); font-size: .875rem; margin-top: 2.5rem; }
+
+@media (max-width: 32rem) {
+  dl { grid-template-columns: 1fr; gap: 0; }
+  dd { margin-bottom: .6rem; }
+  .sheet thead th:not(:first-child), .sheet td { width: 2.9rem; }
+}
+
+@media print {
+  :root { color-scheme: light; }
+  body { background: none; }
+  main { max-width: none; padding: 0; }
+  .actions { display: none; }
+  article { break-inside: avoid; }
+  /* A printed link cannot be clicked, so show its address. */
+  .sources a::after, .lookups a::after { content: " (" attr(href) ")"; overflow-wrap: anywhere; }
+}
+
+.settle { border-color: var(--likely); margin-top: 1.5rem; }
+.after-list { margin-top: .75rem; }

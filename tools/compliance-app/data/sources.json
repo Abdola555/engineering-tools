@@ -1,0 +1,135 @@
+[
+  {
+    "id": "SASO-IECEE-GUIDE",
+    "title": "Documents required for IECEE certification",
+    "publisher": "SASO (Saudi standards authority)",
+    "url": "https://saso.gov.sa/ar/eservices/Documents/ICE-EN.pdf",
+    "level": "official"
+  },
+  {
+    "id": "SASO-IECEE-PAGE",
+    "title": "National recognition certificate (IECEE)",
+    "publisher": "SASO certificate page",
+    "url": "https://saso.gov.sa/en/sectors/certificates/iec/Pages/default.aspx",
+    "level": "official"
+  },
+  {
+    "id": "SASO-SABER",
+    "title": "Saber electronic platform",
+    "publisher": "SASO (Saudi standards authority)",
+    "url": "https://saso.gov.sa/en/sectors/product-safety/pages/products_tracking.aspx",
+    "level": "official"
+  },
+  {
+    "id": "SGE-IECEE",
+    "title": "Saudi Arabia: new IECEE requirements for products",
+    "publisher": "Switzerland Global Enterprise",
+    "url": "https://www.s-ge.com/export/en/articles/news/saudi-arabia-new-iecee-requirements-products",
+    "level": "secondary"
+  },
+  {
+    "id": "QATECHNIC-IECEE",
+    "title": "Datasheet for trade: SASO IECEE Recognition Certificate",
+    "publisher": "Qatechnic (certification body)",
+    "url": "https://static.qatechnic.com/files/pdf/en/saso/DS-VOC-003-Datasheet-for-IECEE-Rev.00_01.02.2023.pdf",
+    "level": "secondary"
+  },
+  {
+    "id": "TUVSUD-GCC",
+    "title": "Global market access: Gulf Cooperation Council",
+    "publisher": "TÜV SÜD (test lab)",
+    "url": "https://www.tuvsud.com/en/services/global-market-access/gulf-cooperation-council",
+    "level": "secondary"
+  },
+  {
+    "id": "TUVSUD-SA",
+    "title": "Global market access: Saudi Arabia",
+    "publisher": "TÜV SÜD (test lab)",
+    "url": "https://www.tuvsud.com/en/services/global-market-access/saudi-arabia",
+    "level": "secondary"
+  },
+  {
+    "id": "EOS-2501-1",
+    "title": "ES 2501-1: safety of audio, video, information and communication equipment",
+    "publisher": "EOS (Egyptian standards body), ES 2501-1",
+    "url": "https://www.eos.org.eg/en/standard/4503",
+    "level": "official"
+  },
+  {
+    "id": "WTO-EGY-157",
+    "title": "Notice of Ministerial Decree 7/2025 for ES 2501-1",
+    "publisher": "World Trade Organization, notice from Egypt",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G/TBTN16/EGY157A10&notificationId=98117",
+    "level": "official"
+  },
+  {
+    "id": "EOS-133",
+    "title": "ES 133: plugs and socket-outlets for household and similar purposes",
+    "publisher": "EOS (Egyptian standards body), ES 133",
+    "url": "https://www.eos.org.eg/en/standard/12877",
+    "level": "official"
+  },
+  {
+    "id": "TUV-EOS-246",
+    "title": "Obligatory standards under Ministerial Decision 246, including ES 1781",
+    "publisher": "TÜV Rheinland (test lab)",
+    "url": "https://tuv.com/hu-en/market-access-services/regulations-and-standards/egypt-obligatory-standards-published-by-eos-ministerial-decisions-no-246-19886",
+    "level": "secondary"
+  },
+  {
+    "id": "NTRA-FAQ",
+    "title": "Type approval: frequently asked questions",
+    "publisher": "NTRA (Egyptian telecom regulator), questions",
+    "url": "https://www.tra.gov.eg/frequently-asked-questions/",
+    "level": "official"
+  },
+  {
+    "id": "NTRA-INTERMEDIATE",
+    "title": "Intermediate type approval procedure, version 1/2026",
+    "publisher": "NTRA (Egyptian telecom regulator), 2026 procedure",
+    "url": "https://www.tra.gov.eg/wp-content/uploads/2026/01/Doc-03-Intermediate-Type-Approval-Scheme-Procedure-Version1-2026.pdf",
+    "level": "official"
+  },
+  {
+    "id": "NTRA-LICENCE-FAQ",
+    "title": "Questions about telecom equipment licences (Arabic)",
+    "publisher": "NTRA (Egyptian telecom regulator), licences",
+    "url": "https://www.tra.gov.eg/wp-content/uploads/2024/03/الاسئلة-الشائعة-عن-تراخيص-اجهزة-اللاتصالات-.pdf",
+    "level": "official"
+  },
+  {
+    "id": "EOS-DECREE-43",
+    "title": "Notice of Ministerial Decree 43/2016",
+    "publisher": "EOS, notice of Decree 43/2016",
+    "url": "https://cfpp.eos.org.eg/ckfinder/userfiles/files/egy114(1).pdf",
+    "level": "official"
+  },
+  {
+    "id": "GTAI-DECREE-43",
+    "title": "Decree 43/2016 with its product list, English copy",
+    "publisher": "Germany Trade & Invest",
+    "url": "https://www.gtai.de/resource/blob/51778/f114c69ea2db631bab98ddd8d866c86d/aegypten-dekret-43-2016-data.pdf",
+    "level": "secondary"
+  },
+  {
+    "id": "GOEIC-DECREES",
+    "title": "List of import laws and decisions (Arabic)",
+    "publisher": "GOEIC (Egyptian import and export control)",
+    "url": "https://www.goeic.gov.eg/ar/laws-and-decisions/list",
+    "level": "official"
+  },
+  {
+    "id": "TUV-DECREE-96",
+    "title": "New decree for products under the GOEIC scheme",
+    "publisher": "TÜV Rheinland (test lab), Decree 96/2022",
+    "url": "https://www.tuv.com/regulations-and-standards/en/egypt-new-decree-for-the-regulated-products-under-goeic-scheme.html",
+    "level": "secondary"
+  },
+  {
+    "id": "ENTERPRISE-FACTORY",
+    "title": "Practical guide to setting up a factory in Egypt (Arabic)",
+    "publisher": "Enterprise (business news)",
+    "url": "https://enterpriseam.com/egypt-ar/inside_industry/دليلك-العملي-لإنشاء-مصنع-في-مصر/",
+    "level": "secondary"
+  }
+]

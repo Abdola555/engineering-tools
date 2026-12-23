@@ -1,0 +1,325 @@
+{
+  "market": "SA",
+  "covers": [
+    "adapter_charger",
+    "other_device"
+  ],
+  "rules": [
+    {
+      "id": "SA-DEVICE-SABER",
+      "type": "registration",
+      "title": "SABER product certificate or self-declaration",
+      "families": [
+        "other_device"
+      ],
+      "when": {
+        "all": []
+      },
+      "verdict": "likely",
+      "why": "Products under a Saudi technical regulation need a product certificate. For other products, the importer makes a self-declaration on SABER.",
+      "whyNot": "This applies to every product.",
+      "doneBy": "Importer, with a SASO-approved body if the product is regulated",
+      "nextAction": "Agree on the customs (HS) code with your Saudi importer and look it up on SABER. That code decides which route you follow.",
+      "documents": [],
+      "validFrom": null,
+      "validTo": null,
+      "sourceIds": [
+        "SASO-SABER"
+      ],
+      "status": "draft",
+      "lastChecked": "2026-12-23"
+    },
+    {
+      "id": "SA-DEVICE-IECEE-LIST",
+      "type": "certificate",
+      "title": "Check the SASO IECEE product list",
+      "families": [
+        "other_device"
+      ],
+      "when": {
+        "all": []
+      },
+      "verdict": "likely",
+      "why": "SASO keeps a list of products that need its IECEE certificate. It includes water pumps, power banks, smart watches, kettles, lighting, screens and computers.",
+      "whyNot": "This check applies to every product.",
+      "doneBy": "You, then a test lab if the product is on the list",
+      "nextAction": "Read the SASO list. If your device is on it, or a listed product is inside it, ask an IECEE lab for a quotation.",
+      "documents": [],
+      "validFrom": null,
+      "validTo": null,
+      "sourceIds": [
+        "SASO-IECEE-PAGE"
+      ],
+      "status": "draft",
+      "lastChecked": "2026-12-23"
+    },
+    {
+      "id": "SA-DEVICE-GULF",
+      "type": "mark",
+      "title": "Gulf low-voltage regulation and G-Mark",
+      "families": [
+        "other_device"
+      ],
+      "when": {
+        "field": "powerSource",
+        "is": "mains"
+      },
+      "verdict": "likely",
+      "why": "Mains products fall under this regulation. Some household products need a notified body. For the others, the manufacturer declares conformity.",
+      "whyNot": "You said the device does not connect to the mains, and the regulation starts at 50 V AC or 75 V DC.",
+      "doneBy": "You or a Gulf notified body",
+      "nextAction": "Check whether your device is on the regulation's List 2. If it is, contact a notified body.",
+      "documents": [],
+      "validFrom": null,
+      "validTo": null,
+      "sourceIds": [
+        "TUVSUD-GCC"
+      ],
+      "status": "draft",
+      "lastChecked": "2026-12-23"
+    },
+    {
+      "id": "SA-DEVICE-ADAPTER",
+      "type": "certificate",
+      "title": "Approval for the power adapter in the box",
+      "families": [
+        "other_device"
+      ],
+      "when": {
+        "field": "hasAdapter",
+        "is": "yes"
+      },
+      "verdict": "likely",
+      "why": "The adapter is a product of its own. Adaptors and chargers are on the higher-risk list of the Gulf regulation.",
+      "whyNot": "You said the device is not sold with an adapter or charger.",
+      "doneBy": "Adapter supplier",
+      "nextAction": "Buy an adapter that already has its Saudi certificates. Run this app again for the adapter to see which ones to ask for.",
+      "documents": [
+        "The adapter supplier's certificates and test reports"
+      ],
+      "validFrom": null,
+      "validTo": null,
+      "sourceIds": [
+        "TUVSUD-GCC",
+        "SASO-IECEE-GUIDE"
+      ],
+      "status": "draft",
+      "lastChecked": "2026-12-23"
+    },
+    {
+      "id": "SA-IECEE",
+      "type": "certificate",
+      "title": "SASO IECEE Recognition Certificate",
+      "families": [
+        "adapter_charger"
+      ],
+      "when": {
+        "field": "charges",
+        "is": "phone_laptop"
+      },
+      "verdict": "required",
+      "why": "SASO asks for this certificate for phone chargers and adapters, and for laptop and tablet chargers.",
+      "whyNot": "You said it does not charge phones, tablets or laptops, which is the group this certificate names.",
+      "doneBy": "Test lab, then SASO",
+      "nextAction": "Ask an IECEE lab to quote for a CB test report and CB certificate that include the Saudi national differences.",
+      "documents": [
+        "CB test report and CB test certificate",
+        "Saudi commercial licence that matches the product",
+        "Declaration of conformity from the importer and the manufacturer",
+        "Product photos, dimensions and plug pictures",
+        "Product manual in Arabic",
+        "Test reports to SASO IEC 62680-1-2 and 62680-1-3 (USB), if SASO asks for them for your product"
+      ],
+      "validFrom": null,
+      "validTo": null,
+      "sourceIds": [
+        "SASO-IECEE-GUIDE",
+        "SASO-IECEE-PAGE",
+        "SGE-IECEE"
+      ],
+      "status": "draft",
+      "lastChecked": "2026-12-23"
+    },
+    {
+      "id": "SA-SAFETY-STANDARD",
+      "type": "standard",
+      "title": "IEC 62368-1, product safety",
+      "families": [
+        "adapter_charger"
+      ],
+      "when": {
+        "field": "charges",
+        "is": "phone_laptop"
+      },
+      "verdict": "required",
+      "why": "Certification bodies list the IEC 62368 family for phone devices and laptop chargers, so the lab will probably test to it.",
+      "whyNot": "This rule only covers phone, tablet and laptop chargers. Another safety standard will apply, so ask the lab which one.",
+      "doneBy": "You design to it, a test lab confirms it",
+      "nextAction": "Ask the lab which edition it will use. Buy that edition before you freeze the insulation distances and the transformer.",
+      "documents": [],
+      "validFrom": null,
+      "validTo": null,
+      "sourceIds": [
+        "QATECHNIC-IECEE"
+      ],
+      "status": "draft",
+      "lastChecked": "2026-12-23"
+    },
+    {
+      "id": "SA-PLUG",
+      "type": "standard",
+      "title": "SASO 2203, mains plug",
+      "families": [
+        "adapter_charger",
+        "other_device"
+      ],
+      "when": {
+        "field": "powerSource",
+        "is": "mains"
+      },
+      "verdict": "required",
+      "why": "SASO asks for pictures showing that the mains plug follows SASO 2203.",
+      "whyNot": "You said the product does not connect to the mains, so it has no mains plug.",
+      "doneBy": "Plug supplier or test lab",
+      "nextAction": "Choose a plug or plug housing whose supplier already has a SASO 2203 test report.",
+      "documents": [
+        "SASO 2203 test report for the plug or cord"
+      ],
+      "validFrom": null,
+      "validTo": null,
+      "sourceIds": [
+        "SASO-IECEE-GUIDE",
+        "QATECHNIC-IECEE"
+      ],
+      "status": "draft",
+      "lastChecked": "2026-12-23"
+    },
+    {
+      "id": "SA-GMARK",
+      "type": "mark",
+      "title": "Gulf Conformity Mark (G-Mark)",
+      "families": [
+        "adapter_charger"
+      ],
+      "when": {
+        "field": "powerSource",
+        "is": "mains"
+      },
+      "verdict": "required",
+      "why": "Adaptors and chargers are on the higher-risk list of the Gulf low-voltage regulation, which needs a notified body.",
+      "whyNot": "The regulation starts at 50 V AC or 75 V DC, and you said the product runs from a low-voltage supply.",
+      "doneBy": "Gulf notified body",
+      "nextAction": "Ask the same lab whether it is a GSO notified body, so one test programme can support both certificates.",
+      "documents": [],
+      "validFrom": null,
+      "validTo": null,
+      "sourceIds": [
+        "TUVSUD-GCC"
+      ],
+      "status": "draft",
+      "lastChecked": "2026-12-23"
+    },
+    {
+      "id": "SA-SABER-PRODUCT",
+      "type": "certificate",
+      "title": "SABER product certificate",
+      "families": [
+        "adapter_charger"
+      ],
+      "when": {
+        "field": "charges",
+        "is": "other"
+      },
+      "verdict": "required",
+      "why": "Products under a Saudi technical regulation need a product conformity certificate on the SABER platform.",
+      "whyNot": "For phone, tablet and laptop chargers, the IECEE Recognition Certificate takes the place of this certificate.",
+      "doneBy": "Importer and a SASO-approved body",
+      "nextAction": "Ask your Saudi importer to look up the product's HS code on SABER and tell you which regulation applies.",
+      "documents": [],
+      "validFrom": null,
+      "validTo": null,
+      "sourceIds": [
+        "SASO-SABER",
+        "SGE-IECEE"
+      ],
+      "status": "draft",
+      "lastChecked": "2026-12-23"
+    },
+    {
+      "id": "SA-SABER-SHIPMENT",
+      "type": "certificate",
+      "title": "SABER shipment certificate",
+      "families": [
+        "adapter_charger",
+        "other_device"
+      ],
+      "when": {
+        "all": []
+      },
+      "verdict": "required",
+      "why": "Each shipment that enters Saudi Arabia needs its own certificate from the SABER platform.",
+      "whyNot": "This applies to every imported shipment.",
+      "doneBy": "Importer",
+      "nextAction": "Agree with your importer who requests and pays for it, and allow time for it in every delivery.",
+      "documents": [],
+      "validFrom": null,
+      "validTo": null,
+      "sourceIds": [
+        "SASO-SABER"
+      ],
+      "status": "draft",
+      "lastChecked": "2026-12-23"
+    },
+    {
+      "id": "SA-TELECOM",
+      "type": "certificate",
+      "title": "Telecom product conformity certificate",
+      "families": [
+        "adapter_charger",
+        "other_device"
+      ],
+      "when": {
+        "field": "hasRadio",
+        "is": "yes"
+      },
+      "verdict": "required",
+      "why": "Products with a radio need a telecom conformity certificate, issued on SABER since February 2025.",
+      "whyNot": "You said the product has no Wi-Fi, Bluetooth or other radio.",
+      "doneBy": "Importer and a SASO-approved body",
+      "nextAction": "Use a radio module that already has test reports, and ask the lab which of them Saudi Arabia accepts.",
+      "documents": [],
+      "validFrom": "2025-02-16",
+      "validTo": null,
+      "sourceIds": [
+        "TUVSUD-SA"
+      ],
+      "status": "draft",
+      "lastChecked": "2026-12-23"
+    },
+    {
+      "id": "SA-EMC",
+      "type": "law",
+      "title": "Saudi EMC technical regulation",
+      "families": [
+        "adapter_charger",
+        "other_device"
+      ],
+      "when": {
+        "all": []
+      },
+      "verdict": "likely",
+      "why": "A Saudi technical regulation on electromagnetic compatibility has applied since May 2024. The app has not confirmed its exact product scope.",
+      "whyNot": "This check applies to every electronic product.",
+      "doneBy": "Test lab",
+      "nextAction": "Ask the lab which EMC standards it will use, and book a pre-compliance test on your first prototype.",
+      "documents": [],
+      "validFrom": "2024-05-17",
+      "validTo": null,
+      "sourceIds": [
+        "TUVSUD-SA"
+      ],
+      "status": "draft",
+      "lastChecked": "2026-12-23"
+    }
+  ]
+}

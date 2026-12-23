@@ -1,0 +1,403 @@
+{
+  "market": "EG",
+  "covers": [
+    "adapter_charger",
+    "other_device"
+  ],
+  "rules": [
+    {
+      "id": "EG-SAFETY-CHARGER",
+      "type": "standard",
+      "title": "ES 2501-1, product safety (same content as IEC 62368-1:2023)",
+      "families": [
+        "adapter_charger"
+      ],
+      "when": {
+        "field": "charges",
+        "is": "phone_laptop"
+      },
+      "verdict": "required",
+      "why": "This Egyptian standard is obligatory for audio, video, IT and communication equipment. It binds local producers and importers.",
+      "whyNot": "You said it does not power phones, tablets or laptops, which is the equipment this standard covers.",
+      "doneBy": "You design to it, a test lab confirms it",
+      "nextAction": "Buy ES 2501-1 or IEC 62368-1:2023 before you freeze the insulation distances and the transformer. Ask a lab to quote for that exact edition.",
+      "documents": [],
+      "validFrom": null,
+      "validTo": null,
+      "sourceIds": [
+        "EOS-2501-1",
+        "WTO-EGY-157"
+      ],
+      "status": "draft",
+      "lastChecked": "2026-12-23"
+    },
+    {
+      "id": "EG-SAFETY-OTHER-ADAPTER",
+      "type": "standard",
+      "title": "The Egyptian safety standard for your adapter",
+      "families": [
+        "adapter_charger"
+      ],
+      "when": {
+        "field": "charges",
+        "is": "other"
+      },
+      "verdict": "likely",
+      "why": "An obligatory safety standard may apply. Which one depends on the equipment that the adapter powers.",
+      "whyNot": "For phone, tablet and laptop chargers, use ES 2501-1.",
+      "doneBy": "You, with a test lab",
+      "nextAction": "Search the EOS database for the equipment that it powers, and look for the status “Obligatory”.",
+      "documents": [],
+      "validFrom": null,
+      "validTo": null,
+      "sourceIds": [
+        "EOS-2501-1"
+      ],
+      "status": "draft",
+      "lastChecked": "2026-12-23"
+    },
+    {
+      "id": "EG-SAFETY-DEVICE",
+      "type": "standard",
+      "title": "The Egyptian safety standard for your device",
+      "families": [
+        "other_device"
+      ],
+      "when": {
+        "all": []
+      },
+      "verdict": "likely",
+      "why": "ES 2501-1 is obligatory for audio, video, IT and communication equipment, and ES 1781 for household appliances. Both bind local producers and importers.",
+      "whyNot": "This check applies to every product.",
+      "doneBy": "You, with a test lab",
+      "nextAction": "Decide which group your device is closest to. Then search the EOS database and look for the status “Obligatory”.",
+      "documents": [],
+      "validFrom": null,
+      "validTo": null,
+      "sourceIds": [
+        "EOS-2501-1",
+        "WTO-EGY-157",
+        "TUV-EOS-246"
+      ],
+      "status": "draft",
+      "lastChecked": "2026-12-23"
+    },
+    {
+      "id": "EG-PLUG",
+      "type": "standard",
+      "title": "ES 133, mains plug",
+      "families": [
+        "adapter_charger",
+        "other_device"
+      ],
+      "when": {
+        "field": "powerSource",
+        "is": "mains"
+      },
+      "verdict": "required",
+      "why": "The Egyptian standard for household plugs and sockets is obligatory.",
+      "whyNot": "You said the product does not connect to the mains, so it has no mains plug.",
+      "doneBy": "Plug or cord supplier",
+      "nextAction": "Buy a plug or cord whose supplier can show a test report to ES 133 or IEC 60884-1. If the device is wired permanently and has no plug, this does not apply.",
+      "documents": [
+        "Test report for the plug or cord"
+      ],
+      "validFrom": null,
+      "validTo": null,
+      "sourceIds": [
+        "EOS-133"
+      ],
+      "status": "draft",
+      "lastChecked": "2026-12-23"
+    },
+    {
+      "id": "EG-NTRA-CHARGER",
+      "type": "certificate",
+      "title": "NTRA type approval",
+      "families": [
+        "adapter_charger"
+      ],
+      "when": {
+        "field": "hasRadio",
+        "is": "yes"
+      },
+      "verdict": "required",
+      "why": "Equipment with a communication function needs type approval before it enters the Egyptian market.",
+      "whyNot": "You said the product has no radio.",
+      "doneBy": "Manufacturer, importer or local representative",
+      "nextAction": "Apply on the NTRA digital portal. Ask at the same time for the manufacturing or import permit, because type approval does not replace it.",
+      "documents": [
+        "Radio, EMC and safety test reports to European, American or international standards",
+        "Data sheet and declaration of conformity",
+        "Inside, outside and label photos",
+        "Arabic manual, for products sold to the public"
+      ],
+      "validFrom": null,
+      "validTo": null,
+      "sourceIds": [
+        "NTRA-FAQ",
+        "NTRA-INTERMEDIATE"
+      ],
+      "status": "draft",
+      "lastChecked": "2026-12-23"
+    },
+    {
+      "id": "EG-NTRA",
+      "type": "certificate",
+      "title": "NTRA type approval",
+      "families": [
+        "other_device"
+      ],
+      "when": {
+        "any": [
+          {
+            "field": "hasRadio",
+            "is": "yes"
+          },
+          {
+            "field": "hasNetworkPort",
+            "is": "yes"
+          }
+        ]
+      },
+      "verdict": "required",
+      "why": "Wired and wireless communication equipment needs type approval before it enters the Egyptian market. NTRA lists a few exceptions.",
+      "whyNot": "You said it has no radio and does not connect to a telephone or data network.",
+      "doneBy": "Manufacturer, importer or local representative",
+      "nextAction": "Choose a radio module with full test reports, and check that NTRA accepts the lab. Then apply on the NTRA digital portal.",
+      "documents": [
+        "Radio, EMC and safety test reports to European, American or international standards",
+        "Data sheet and declaration of conformity",
+        "Inside, outside and label photos",
+        "Arabic manual, for products sold to the public"
+      ],
+      "validFrom": null,
+      "validTo": null,
+      "sourceIds": [
+        "NTRA-FAQ",
+        "NTRA-INTERMEDIATE"
+      ],
+      "status": "draft",
+      "lastChecked": "2026-12-23"
+    },
+    {
+      "id": "EG-NTRA-LOCAL",
+      "type": "registration",
+      "title": "NTRA manufacturing permit",
+      "families": [
+        "other_device"
+      ],
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "field": "hasRadio",
+                "is": "yes"
+              },
+              {
+                "field": "hasNetworkPort",
+                "is": "yes"
+              }
+            ]
+          },
+          {
+            "field": "madeIn",
+            "is": "egypt"
+          }
+        ]
+      },
+      "verdict": "required",
+      "why": "Communication equipment made in Egypt needs a manufacturing permit from NTRA, as well as the type approval.",
+      "whyNot": "This is only for communication equipment that is made in Egypt.",
+      "doneBy": "The Egyptian factory",
+      "nextAction": "Before you import components, give NTRA the factory's written commitment. Write the final product's model number on every component invoice.",
+      "documents": [
+        "Written commitment not to sell before testing and type approval",
+        "Video of the manufacturing stages",
+        "Regular production reports to NTRA"
+      ],
+      "validFrom": null,
+      "validTo": null,
+      "sourceIds": [
+        "NTRA-INTERMEDIATE",
+        "NTRA-FAQ"
+      ],
+      "status": "draft",
+      "lastChecked": "2026-12-23"
+    },
+    {
+      "id": "EG-NTRA-IMPORT",
+      "type": "registration",
+      "title": "NTRA import permit",
+      "families": [
+        "other_device"
+      ],
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "field": "hasRadio",
+                "is": "yes"
+              },
+              {
+                "field": "hasNetworkPort",
+                "is": "yes"
+              }
+            ]
+          },
+          {
+            "field": "madeIn",
+            "is": "abroad"
+          }
+        ]
+      },
+      "verdict": "required",
+      "why": "Type approval is not an import permit. NTRA's import department issues that permit separately.",
+      "whyNot": "This is only for communication equipment that is made abroad.",
+      "doneBy": "Importer",
+      "nextAction": "Ask NTRA for the import permit before you ship. Use exactly the same model name on the invoice as on the type approval.",
+      "documents": [],
+      "validFrom": null,
+      "validTo": null,
+      "sourceIds": [
+        "NTRA-FAQ",
+        "NTRA-INTERMEDIATE"
+      ],
+      "status": "draft",
+      "lastChecked": "2026-12-23"
+    },
+    {
+      "id": "EG-GPS",
+      "type": "registration",
+      "title": "NTRA licence for GPS devices",
+      "families": [
+        "other_device"
+      ],
+      "when": {
+        "field": "hasGps",
+        "is": "yes"
+      },
+      "verdict": "likely",
+      "why": "NTRA's questions about equipment licences name GPS devices, so a separate licence may be needed.",
+      "whyNot": "You said the device has no satellite positioning.",
+      "doneBy": "Manufacturer, importer or the device's user",
+      "nextAction": "Ask the NTRA licensing department who must hold the licence, you or your customer, and whether other authorities must approve.",
+      "documents": [],
+      "validFrom": null,
+      "validTo": null,
+      "sourceIds": [
+        "NTRA-LICENCE-FAQ",
+        "NTRA-FAQ"
+      ],
+      "status": "draft",
+      "lastChecked": "2026-12-23"
+    },
+    {
+      "id": "EG-DEVICE-ADAPTER",
+      "type": "standard",
+      "title": "Approval for the power adapter in the box",
+      "families": [
+        "other_device"
+      ],
+      "when": {
+        "field": "hasAdapter",
+        "is": "yes"
+      },
+      "verdict": "likely",
+      "why": "The adapter is a product of its own, and an obligatory Egyptian safety standard may cover it.",
+      "whyNot": "You said the device is not sold with an adapter or charger.",
+      "doneBy": "Adapter supplier",
+      "nextAction": "Choose an adapter with a test report to IEC 62368-1:2023. Then run this app again for the adapter.",
+      "documents": [
+        "The adapter supplier's certificates and test reports"
+      ],
+      "validFrom": null,
+      "validTo": null,
+      "sourceIds": [
+        "EOS-2501-1"
+      ],
+      "status": "draft",
+      "lastChecked": "2026-12-23"
+    },
+    {
+      "id": "EG-FACTORY",
+      "type": "registration",
+      "title": "Operating licence and industrial register for the factory",
+      "families": [
+        "adapter_charger",
+        "other_device"
+      ],
+      "when": {
+        "field": "madeIn",
+        "is": "egypt"
+      },
+      "verdict": "required",
+      "why": "A factory in Egypt needs an operating licence and an industrial register entry from the Industrial Development Authority.",
+      "whyNot": "You said the product is not made in Egypt.",
+      "doneBy": "The factory",
+      "nextAction": "If another company assembles your product, ask for copies of both and check that they cover electronics.",
+      "documents": [],
+      "validFrom": null,
+      "validTo": null,
+      "sourceIds": [
+        "ENTERPRISE-FACTORY"
+      ],
+      "status": "draft",
+      "lastChecked": "2026-12-23"
+    },
+    {
+      "id": "EG-DECREE-43",
+      "type": "registration",
+      "title": "GOEIC registration of the foreign factory",
+      "families": [
+        "other_device"
+      ],
+      "when": {
+        "field": "madeIn",
+        "is": "abroad"
+      },
+      "verdict": "likely",
+      "why": "Decree 43/2016 lists products that may be imported for trade only from a registered factory. The list includes household appliances, televisions and home lighting.",
+      "whyNot": "You said the product is not made abroad, and this decree covers imports.",
+      "doneBy": "Foreign factory or brand owner",
+      "nextAction": "Compare your customs (HS) code with the decree's product list. If it is there, ask the factory for its GOEIC registration.",
+      "documents": [],
+      "validFrom": null,
+      "validTo": null,
+      "sourceIds": [
+        "EOS-DECREE-43",
+        "GTAI-DECREE-43"
+      ],
+      "status": "draft",
+      "lastChecked": "2026-12-23"
+    },
+    {
+      "id": "EG-INSPECTION",
+      "type": "certificate",
+      "title": "Inspection certificate before shipping",
+      "families": [
+        "adapter_charger"
+      ],
+      "when": {
+        "field": "madeIn",
+        "is": "abroad"
+      },
+      "verdict": "likely",
+      "why": "Decree 96/2022 added customs heading 85.04, which includes power converters, to the imports that need this certificate. It was amended in 2022, so its use today must be confirmed.",
+      "whyNot": "You said the product is not made abroad, and this decree covers imports.",
+      "doneBy": "Importer and an approved inspection company",
+      "nextAction": "Ask GOEIC or your customs broker whether your HS code needs the certificate today.",
+      "documents": [],
+      "validFrom": null,
+      "validTo": null,
+      "sourceIds": [
+        "GOEIC-DECREES",
+        "TUV-DECREE-96"
+      ],
+      "status": "draft",
+      "lastChecked": "2026-12-23"
+    }
+  ]
+}
